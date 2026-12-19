@@ -1,0 +1,12 @@
+[package]
+name = "moleculelab-desktop"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2" }
+
+[dependencies]
+tauri = { version = "2" }
+ml-core.workspace = true

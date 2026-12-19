@@ -1,4 +1,60 @@
-# MoleculeLab
+# MoleculeLab Scientific IDE
+
+**Rust-first, local-first, cross-platform computational chemistry and scientific research environment. TypeScript/React GUI.**
+
+> **PRE-ALPHA / foundation.** This branch introduces source code, not a validated scientific IDE or a packaged release. The bounded native atom-inventory → Hill formula operation, typed plan review, DAG validation and offline PubChem fixture parser are implemented in source. External scientific engines, live database access, AI model calls, REST/MCP servers, persistent scheduler and remote workers are not yet integrated. Builds/tests must pass before claiming operation.
+
+## Start development
+
+Requires Rust stable, Node.js and Tauri 2 OS prerequisites: https://v2.tauri.app/start/prerequisites/
+
+```bash
+cargo test -p ml-core -p ml-cli
+cargo run -p ml-cli -- capabilities
+cargo run -p ml-cli -- example > task.json
+cargo run -p ml-cli -- plan < task.json
+# Review the returned plan_hash; confirm only the same task:
+cargo run -p ml-cli -- run PLAN_HASH < task.json
+```
+
+```bash
+cd apps/desktop
+npm install
+npm run typecheck
+npm run tauri dev
+```
+
+Desktop shell connects to the same core as CLI. Plain browser Vite dev mode does not simulate the backend and will honestly report unavailable runtime. No network requests or LLM credentials required for the bounded fixture. Dependencies are not yet locked in this foundation; commit Cargo.lock and package-lock.json after successful resolution and verify supply chain before release.
+
+## Current technical structure
+
+- `crates/ml-core`: data model, typed workflow validation, deterministic execution planning, provenance, Scientific Data Hub fixture ingestion, AI proposal boundary.
+- `apps/cli`: JSON CLI over the core.
+- `apps/desktop`: React/TypeScript, Tauri 2 Rust IPC commands; local explicit confirmation.
+- `fixtures`: synthetic offline known-case fixture, not external database retrieval evidence.
+- `docs/srd`: historical 128-requirement SRD and extended v1.1 addendum/trace register.
+- `docs/audit`: historical frozen-SHA evidence and hash comparison.
+- `docs/architecture`: updated architecture, intelligent compute/policy/performance, verification plan.
+- `docs/research`: candidate Rust libraries, subject to qualification.
+- `.github/workflows/foundation.yml`: proposed cross-platform core checks and Linux desktop compile check (not a passing CI claim).
+
+## Requirements and decision hierarchy
+
+1. [SRD v1.1 addendum: cross-platform, scientific AI, data hub, compute intelligence](docs/srd/MoleculeLab_SRD_v1.1_addendum.md)
+2. [Master SRD v1.0 (historical audit)](docs/srd/MoleculeLab_Master_SRD_v1.0.md)
+3. [Extended requirements trace](docs/srd/MoleculeLab_requirements_trace_v1.1.csv)
+4. [Foundation architecture and ADR](docs/architecture/FOUNDATION_ARCHITECTURE.md)
+5. [Intelligent compute and performance](docs/architecture/INTELLIGENT_COMPUTE.md)
+6. [Verification and integration gates](docs/architecture/VERIFICATION_PLAN.md)
+7. [Evidence ledger](docs/audit/MoleculeLab_evidence_ledger.csv) and [historical hash check](docs/audit/MoleculeLab_historical_hash_check.csv)
+
+Existing educational Alpha scope stays intact: build a real, reproducible Case 001 with 12–20 molecules before escalating to a full research IDE. No claim of 95% coverage.
+
+---
+
+## Original product baseline (preserved)
+
+### MoleculeLab
 
 **Local-first educational research environment for computational chemistry.**
 
@@ -52,3 +108,4 @@ GitHub repository/Releases can distribute source and desktop builds. GitHub Page
 ## Next move
 
 Implement Gate 0 and Gate 1 from the release plan, draft Stitch landing in parallel, recruit an instructor and establish a public beta waitlist. Record **observed** vs **assumed** evidence separately. No unverified scientific or product claims.
+
