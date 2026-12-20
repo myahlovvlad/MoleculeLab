@@ -4,6 +4,11 @@ Snapshot checked against `3582c3c58790c5ec9241950f092efccd9ee8a4ce` and the supp
 
 The trace and acceptance hashes identify their supplied baseline before implementation evidence was added.
 
+## Subsequent inputs
+
+- The owner supplied `docs/MoleculeLab_CASE-001.zip` (local input, SHA-256 `c1f28516de7465b84d2662a93b8dc17e9afdfe5ce2f7162ef5c871937508f059`). The proposed v1.0 package contains both 20-row datasets, the screening policy, rubric, RDKit 2025.09.4 references, and the independent-transfer answer key. The ten manifest hashes and both reference classifications were verified against the supplied files and policy. D07 and EDU-01 still require method-matched production qualification and product evidence. The archive remains local so it can be supplied separately from the learner data.
+- The owner confirmed that comp-chem belongs to them. The pinned workspace's `MIT OR Apache-2.0` declaration remains on record. The installer needs distribution notices for the actual dependency set and packaged acceptance.
+
 ## Product, requirements and release inputs
 
 | Actual path | Version and recorded status | Applicable requirements and release | SHA-256 |
