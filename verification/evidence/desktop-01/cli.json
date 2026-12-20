@@ -1,0 +1,40 @@
+{
+  "checkout_at_execution": "3582c3c58790c5ec9241950f092efccd9ee8a4ce with the development worktree",
+  "cli_sha256": "c31933aea07330dea7042d272ad80278f974a85d550e4b0c73c0f4b9ab37157d",
+  "exports": {
+    "csv": "d5f15544ba9332dfbd65417d0a50b6e44b50ff311b1204a62ad99945c53b88f6",
+    "html": "2b114e26d2eabb125affcd2bfc36374b8b26619bda8cea92e9a878aeb7715236",
+    "json": "7501e14c4dd1872adbe535e8fe4d6f493e14e5307ff67c145775eab0092fb3ff"
+  },
+  "machine": "AMD64",
+  "measured_seconds_including_process_start": {
+    "create_project": 0.671903,
+    "execute": 0.052069,
+    "export": 0.017115,
+    "import_smiles": 0.021015,
+    "open_project": 0.022345,
+    "preview": 0.030951,
+    "preview_import": 0.014097,
+    "reproduce": 0.034252
+  },
+  "plan_hash": "16fa2a6a94049ffea7c566badc17d0d223efbd0b109f037d200af1da1be5f532",
+  "provider_build": "15947eb332b3370e6b9974fb533506427f9a1ea35a1febce913024b745bce80a",
+  "result_id": "d84bb1273f4e292476137720fe70b443e9639cb6809aefa7fac74d45a3d4d16a",
+  "revision_id": "2e69a602908da57516eef21f7735483b07b49763886ae55927a358937a17ae30",
+  "schema": "moleculelab.desktop-cli-smoke.v1",
+  "source": "CCO",
+  "source_commit": "2755cd70c903fd41bdc40d461b275a36f653cc2f",
+  "status": "PASS",
+  "system": "Windows-10-10.0.19045-SP0",
+  "values": {
+    "CrippenLogP": null,
+    "CycleRank": null,
+    "FormalCharge": null,
+    "Formula": "C2H6O",
+    "HBA": 1,
+    "HBD": 1,
+    "HeavyAtoms": null,
+    "MW": 46.069,
+    "TPSA": null
+  }
+}

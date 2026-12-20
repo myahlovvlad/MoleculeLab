@@ -1,0 +1,14 @@
+[workspace]
+members = ["crates/ml-core", "apps/cli", "apps/desktop/src-tauri"]
+default-members = ["crates/ml-core", "apps/cli"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+ml-core = { path = "crates/ml-core" }

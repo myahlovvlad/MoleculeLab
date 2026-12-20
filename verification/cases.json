@@ -1,0 +1,197 @@
+{
+  "schema": "moleculelab.descriptor-cases.v1",
+  "domain": "small-molecule cheminformatics",
+  "method": "average molecular weight and classic Lipinski N/O counts v1",
+  "reference": "rdkit",
+  "sut": "comp-chem",
+  "output_schema": "moleculelab.descriptors.v1",
+  "parameters": {
+    "remove_hs": false,
+    "sanitize": true,
+    "coordinates": null,
+    "atom_order": "input SMILES parse order",
+    "cxsmiles": false,
+    "parse_name": false
+  },
+  "units": {
+    "MW": "Da",
+    "HBD": "count",
+    "HBA": "count"
+  },
+  "tolerances": {
+    "MW": {
+      "absolute": 0.01,
+      "relative": 0
+    },
+    "HBD": {
+      "exact": true
+    },
+    "HBA": {
+      "exact": true
+    }
+  },
+  "tolerance_basis": "Fixed 0.01 Da for small natural-abundance CHNO fixtures, allowing rounding differences between elemental tables; counts and input-ordered graph are exact.",
+  "limitations": "Curated connected achiral CHNO structures without isotope specifications, radicals, atom maps or coordinates. MW uses neutral elemental weights for ions and omits electron-mass adjustments. HBD counts N/O attached hydrogens and HBA counts N/O atoms. These are the original Lipinski proxies and do not express chemically refined acceptor or donor sites.",
+  "analytical": {
+    "source": "https://ciaaw.org/abridged-atomic-weights.htm",
+    "weights": {
+      "1": [
+        1.008,
+        0.0002
+      ],
+      "6": [
+        12.011,
+        0.002
+      ],
+      "7": [
+        14.007,
+        0.001
+      ],
+      "8": [
+        15.999,
+        0.001
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "DESC-001",
+      "name": "Ethanol",
+      "requirement_ids": [
+        "DES-01",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "CCO"
+      },
+      "input_sha256": "a7d334ebee616d78fe2716e5951ce727a81ff26b959cc16d0d1c33ca8a6eeeac",
+      "outcome": "OK",
+      "composition": {
+        "1": 6,
+        "6": 2,
+        "8": 1
+      },
+      "charge": 0,
+      "source": "https://github.com/myahlovvlad/comp-chem/blob/a3ce63b49751cb7c2d599dd9ff6f6370b83c1029/reference/descriptors/example-input.jsonl#L1"
+    },
+    {
+      "id": "DESC-002",
+      "name": "Pyridine",
+      "requirement_ids": [
+        "DES-01",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "c1ccncc1"
+      },
+      "input_sha256": "1fbd3c8ef55ab81288bb0a29113fb0b3cafdb4f6e89006415721dd71f46a498b",
+      "outcome": "OK",
+      "composition": {
+        "1": 5,
+        "6": 5,
+        "7": 1
+      },
+      "charge": 0,
+      "source": "https://github.com/myahlovvlad/comp-chem/blob/a3ce63b49751cb7c2d599dd9ff6f6370b83c1029/reference/descriptors/example-input.jsonl#L2"
+    },
+    {
+      "id": "DESC-003",
+      "name": "Ammonium",
+      "requirement_ids": [
+        "DES-01",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "[NH4+]"
+      },
+      "input_sha256": "04ef8afc8f9023783ef07e3bf7ad4ceca010652f237b51b9238259d40f48c984",
+      "outcome": "OK",
+      "composition": {
+        "1": 4,
+        "7": 1
+      },
+      "charge": 1,
+      "source": "https://github.com/myahlovvlad/comp-chem/blob/a3ce63b49751cb7c2d599dd9ff6f6370b83c1029/reference/descriptors/example-input.jsonl#L5"
+    },
+    {
+      "id": "DESC-004",
+      "name": "Ethanol with explicit hydroxyl H",
+      "requirement_ids": [
+        "DES-01",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "CCO[H]"
+      },
+      "input_sha256": "e0dd1e39084e62c3af86ab2ecea3be20cc1682f601c402ebf35aa59d8681158f",
+      "outcome": "OK",
+      "composition": {
+        "1": 6,
+        "6": 2,
+        "8": 1
+      },
+      "charge": 0,
+      "source": "https://opensmiles.org/opensmiles.html"
+    },
+    {
+      "id": "DESC-005",
+      "name": "Acetamide",
+      "requirement_ids": [
+        "DES-01",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "CC(=O)N"
+      },
+      "input_sha256": "fef954d10ce4344417d16f2f0c3532f4473e4ef173c2aef940de2efbb0dd0cc2",
+      "outcome": "OK",
+      "composition": {
+        "1": 5,
+        "6": 2,
+        "7": 1,
+        "8": 1
+      },
+      "charge": 0,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C60355"
+    },
+    {
+      "id": "DESC-006",
+      "name": "Unclosed branch",
+      "requirement_ids": [
+        "DES-01",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "C("
+      },
+      "input_sha256": "cd94ef1a476fb4934c364b58ee4d011654ae19b93e795cb7bcb2f8ccac047f67",
+      "outcome": "INVALID_INPUT",
+      "composition": null,
+      "charge": null,
+      "source": "https://opensmiles.org/opensmiles.html"
+    },
+    {
+      "id": "DESC-007",
+      "name": "Carbon-13 methane",
+      "requirement_ids": [
+        "DES-01",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "[13CH4]"
+      },
+      "input_sha256": "2526e8eacc97bc95495b6bb6cabe1d953d19395e62e7c0c1b2df12e24712a648",
+      "outcome": "UNSUPPORTED",
+      "composition": null,
+      "charge": null,
+      "source": "https://opensmiles.org/opensmiles.html"
+    }
+  ]
+}

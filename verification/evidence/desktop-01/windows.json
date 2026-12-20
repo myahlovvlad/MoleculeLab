@@ -1,0 +1,175 @@
+{
+  "machine": "AMD64",
+  "native": [
+    {
+      "build": "npm run tauri -- build --debug --no-bundle --ci -- --locked --offline",
+      "cachedBuildSeconds": 29.9,
+      "executable": "target/debug/moleculelab-desktop.exe",
+      "sha256": "41c327d3224671403ababff8da6e0a907739988d8a0d04fb73fea926d578c357",
+      "sizeBytes": 17915392
+    },
+    {
+      "executable": "target/debug/moleculelab-desktop.exe",
+      "readyMilliseconds": 2228,
+      "window": {
+        "headlines": [
+          "Projects",
+          "Your molecular workspace"
+        ],
+        "origin": "http://tauri.localhost",
+        "title": "MoleculeLab Scientific IDE"
+      }
+    },
+    {
+      "cacheKey": "75dc2afb4b438261394070d2c47ba8fd6e38ec3e9ab00756ecb830c4a5145437",
+      "cliTauriSamePlan": true,
+      "planHash": "16fa2a6a94049ffea7c566badc17d0d223efbd0b109f037d200af1da1be5f532",
+      "providerBuild": "15947eb332b3370e6b9974fb533506427f9a1ea35a1febce913024b745bce80a"
+    },
+    {
+      "exports": [
+        {
+          "format": "csv",
+          "sha256": "d5f15544ba9332dfbd65417d0a50b6e44b50ff311b1204a62ad99945c53b88f6"
+        },
+        {
+          "format": "json",
+          "sha256": "7501e14c4dd1872adbe535e8fe4d6f493e14e5307ff67c145775eab0092fb3ff"
+        },
+        {
+          "format": "html",
+          "sha256": "2b114e26d2eabb125affcd2bfc36374b8b26619bda8cea92e9a878aeb7715236"
+        }
+      ],
+      "project": 1,
+      "result": "d84bb1273f4e292476137720fe70b443e9639cb6809aefa7fac74d45a3d4d16a",
+      "revision": "2e69a602908da57516eef21f7735483b07b49763886ae55927a358937a17ae30",
+      "values": [
+        {
+          "id": "Formula",
+          "reason": null,
+          "unit": "",
+          "value": "C2H6O"
+        },
+        {
+          "id": "MW",
+          "reason": null,
+          "unit": "Da",
+          "value": 46.069
+        },
+        {
+          "id": "HBD",
+          "reason": null,
+          "unit": "count",
+          "value": 1
+        },
+        {
+          "id": "HBA",
+          "reason": null,
+          "unit": "count",
+          "value": 1
+        },
+        {
+          "id": "TPSA",
+          "reason": "This method requires a qualified Phase II SMILES fixture",
+          "unit": "angstrom^2",
+          "value": null
+        },
+        {
+          "id": "CrippenLogP",
+          "reason": "This method requires a qualified Phase II SMILES fixture",
+          "unit": "dimensionless",
+          "value": null
+        },
+        {
+          "id": "FormalCharge",
+          "reason": "This method requires a qualified Phase II SMILES fixture",
+          "unit": "e",
+          "value": null
+        },
+        {
+          "id": "HeavyAtoms",
+          "reason": "This method requires a qualified Phase II SMILES fixture",
+          "unit": "count",
+          "value": null
+        },
+        {
+          "id": "CycleRank",
+          "reason": "This method requires a qualified Phase II SMILES fixture",
+          "unit": "count",
+          "value": null
+        }
+      ]
+    },
+    {
+      "executable": "target/debug/moleculelab-desktop.exe",
+      "readyMilliseconds": 792,
+      "window": {
+        "headlines": [
+          "Projects",
+          "Your molecular workspace"
+        ],
+        "origin": "http://tauri.localhost",
+        "title": "MoleculeLab Scientific IDE"
+      }
+    },
+    {
+      "isolatedWorkspace": true,
+      "project": 1,
+      "reopened": true,
+      "result": "d84bb1273f4e292476137720fe70b443e9639cb6809aefa7fac74d45a3d4d16a",
+      "revision": "2e69a602908da57516eef21f7735483b07b49763886ae55927a358937a17ae30",
+      "totalMilliseconds": 3409
+    }
+  ],
+  "platform": "Windows-10-10.0.19045-SP0",
+  "schema": "moleculelab.desktop-native-smoke.v1",
+  "scope": "Windows host, unbundled debug executable, isolated local profiles, actual WebView2 IPC and DOM workflow",
+  "source_commit": "2755cd70c903fd41bdc40d461b275a36f653cc2f",
+  "status": "PASS",
+  "ui": [
+    {
+      "build": "npm run tauri -- build --debug --no-bundle --ci -- --locked --offline",
+      "cachedBuildSeconds": 29.9,
+      "executable": "target/debug/moleculelab-desktop.exe",
+      "sha256": "41c327d3224671403ababff8da6e0a907739988d8a0d04fb73fea926d578c357",
+      "sizeBytes": 17915392
+    },
+    {
+      "executable": "target/debug/moleculelab-desktop.exe",
+      "readyMilliseconds": 867,
+      "window": {
+        "headlines": [
+          "Projects",
+          "Your molecular workspace"
+        ],
+        "origin": "http://tauri.localhost",
+        "title": "MoleculeLab Scientific IDE"
+      }
+    },
+    {
+      "milliseconds": 2539,
+      "project": 1,
+      "runId": "d84bb1273f4e292476137720fe70b443e9639cb6809aefa7fac74d45a3d4d16a",
+      "uiWorkflow": "create → preview import → confirm import → review plan → approve/run → export"
+    },
+    {
+      "executable": "target/debug/moleculelab-desktop.exe",
+      "readyMilliseconds": 817,
+      "window": {
+        "headlines": [
+          "Projects",
+          "Your molecular workspace"
+        ],
+        "origin": "http://tauri.localhost",
+        "title": "MoleculeLab Scientific IDE"
+      }
+    },
+    {
+      "project": 1,
+      "runId": "d84bb1273f4e292476137720fe70b443e9639cb6809aefa7fac74d45a3d4d16a",
+      "totalMilliseconds": 3915,
+      "uiReopen": true
+    }
+  ]
+}

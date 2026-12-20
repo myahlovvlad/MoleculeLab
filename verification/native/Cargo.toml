@@ -1,0 +1,16 @@
+[package]
+name = "moleculelab-descriptor-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Keep the verification dependencies out of the product workspace.
+[workspace]
+
+[dependencies]
+core-chem = { git = "https://github.com/myahlovvlad/comp-chem.git", rev = "a3ce63b49751cb7c2d599dd9ff6f6370b83c1029" }
+chem-descriptors = { git = "https://github.com/myahlovvlad/comp-chem.git", rev = "a3ce63b49751cb7c2d599dd9ff6f6370b83c1029" }
+chem-io = { git = "https://github.com/myahlovvlad/comp-chem.git", rev = "a3ce63b49751cb7c2d599dd9ff6f6370b83c1029" }
+chem-conformers = { git = "https://github.com/myahlovvlad/comp-chem.git", rev = "a3ce63b49751cb7c2d599dd9ff6f6370b83c1029" }
+quantum-chem = { git = "https://github.com/myahlovvlad/comp-chem.git", rev = "a3ce63b49751cb7c2d599dd9ff6f6370b83c1029" }
+serde_json = { version = "1", features = ["float_roundtrip"] }

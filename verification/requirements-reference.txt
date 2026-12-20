@@ -1,0 +1,4 @@
+# Same versions as comp-chem/reference/rdkit/requirements.txt at a3ce63b.
+numpy==2.5.4
+pillow==13.0.0
+rdkit==2026.9.1

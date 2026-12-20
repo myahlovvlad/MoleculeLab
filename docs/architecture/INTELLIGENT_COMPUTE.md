@@ -1,0 +1,22 @@
+# Intelligent compute runtime & performance strategy
+Status: requirements + limited foundation planner. No new benchmark measurements.
+
+## 1. Workload admission
+User/AI proposal → schema validation → science constraints → provider capability probe → candidate filtering → budget → plan hash → explicit consent → queue/executor → result validation → immutable artifacts. AI may propose, not authorize or change method. Native formula in this branch uses fixed single-thread heuristic, deterministic candidate filter/ranking, in-process duration; no GPU or remote jobs. A pure ResourcePool helper tests bounded logical reservations, not actual scheduling or enforcement.
+
+## 2. Proposed resource model
+HardwareProfile: OS/arch, CPU logical/physical, affinity, RAM available and reserve, GPU vendor/device/VRAM and proven provider backend, disk/cache/worker status; timestamp and unknowns. JobDemand: task hash, exact provider/versions, workload dimensions, CPU/RAM/VRAM/disk/wall estimates with confidence, method/scientific gates, cost envelope, deadline, reproducibility profile. Device discovery is informational, not proof of method support.
+
+Queue policy: ready DAG nodes with satisfied validity, user priority, bounded concurrency and fair admission. Reserve OS memory (configurable), avoid BLAS/OpenMP/Rayon oversubscription; clamp threads per job and account nested work. Backpressure when memory uncertain, deterministic order for equivalent priority. Separate UI event loop. External process argv (no shell), dedicated workdir, bounded outputs and time, kill process tree on cancellation, terminal states and partial artifacts. Do not claim OS-wide hard RAM limit until isolation measurement per OS.
+
+Adaptive decision: filter only scientifically equivalent providers with exact requested operation/level. Rank feasible by measured or estimated latency, resource requests, device health, locality, transfer and authorized cost. If insufficient evidence, prefer conservative CPU/local and mark estimates. Unknown capability returns UNSUPPORTED. Never lower basis, precision, forcefield, steps, convergence or sampling secretly; show user new proposal with scientific consequences and new approval. History learns estimates from comparable runs, never mutates scientific artifacts or accepts unreviewed scientific methods.
+
+## 3. Cache and checkpoint
+Key: task canonical form + input artifact hashes + engine binary/version + relevant platform/runtime/config + seed/determinism; avoid using plan_hash alone as raw scientific equivalence key. Separate job ID; resume only compatible checkpoint and version. Record cache hit with source result/authorization; no reuse of invalid/nonconverged/truncated result as valid. Replay after changed code invalidates affected nodes only; compare dependency closure. Stochastic workloads use declared ensemble criteria, not bitwise guarantee.
+
+## 4. Profiling, telemetry and acceptance
+Measure wall/CPU time, RSS (and peak VRAM if measured), threads, I/O, cache hit/miss, queue wait, completion/failure, runtime versions. Keep source, environment, input size, method and run count fixed for comparison. Compare baseline vs selected alternative with identical fixture/scientific protocol. Include cold/warm p50/p95, peak memory; report regressions/errors and no universal speedup. Use actual native known-answer and Python/Rust cross-provider equivalence where declared. Only introduce Rayon, FFI, GPU kernels, chunked trajectory reads or persistent worker pool after profile identifies bottleneck. Benchmark separately: startup/UI responsiveness, small molecule descriptors, small QM property, batch, large fields/trajectory. 8 GB reference machine is target for initial small tasks, not proof of current memory use.
+For formulas, test exact output, unchanged input hash, rejected stale plan, invalid elements and budget. Current time is measured around operation only; heuristic estimates are not hard budget enforcement or actual RSS. Receipt should contain code and engine lock, input and result hash, hardware, measured v expected. Proposed future perf gates set baselines on actual machines first, no made-up acceleration.
+
+## 5. Worker phases
+Local sync bounded operation → isolated local subprocess with status/cancel/time limits → resource-aware local queue and cache → validated GPU option → trusted remote worker with scoped token, artifact verification, reconnect and cost approval. No broker, cluster manager, cloud service or scheduler platform until demonstrated scale; Slurm/SSH later adapters.

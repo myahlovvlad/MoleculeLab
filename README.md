@@ -1,4 +1,60 @@
-# MoleculeLab
+# MoleculeLab Scientific IDE
+
+**Rust-first, local-first, cross-platform computational chemistry and scientific research environment. TypeScript/React GUI.**
+
+> **Desktop 0.1 development.** The first local T01 workflow includes project creation, SMILES preview and import, molecular graph inspection, plan approval, native descriptor execution, SQLite history, reproduction, and CSV/JSON/HTML export. Calculations cover the curated Phase I and II inputs and their qualified methods. See the [verification checkpoint](docs/architecture/VERIFICATION_PLAN.md) for the evidence and remaining release gates.
+
+## Start development
+
+Use Rust 1.100.0, Node.js 22.14.0 or the verified compatible Windows Node.js environment, and the [Tauri 2 platform prerequisites](https://v2.tauri.app/start/prerequisites/).
+
+```bash
+cargo test --locked -p ml-core -p ml-cli
+cargo run -p ml-cli -- capabilities
+cargo run -p ml-cli -- example > task.json
+cargo run -p ml-cli -- plan < task.json
+# Review the returned plan_hash; confirm only the same task:
+cargo run -p ml-cli -- run PLAN_HASH < task.json
+```
+
+```bash
+cd apps/desktop
+npm ci --ignore-scripts
+npm run typecheck
+npm run tauri -- build --debug --no-bundle --ci -- --locked
+```
+
+On Windows, launch `target/debug/moleculelab-desktop.exe` from the repository root. Create a project and import `CCO` for the Phase I descriptor methods or `CCCO` for the Phase II methods. The Windows application stores workspace data and exports under its app-local data directory. The CLI uses the same Rust service through `ml-cli workspace DIRECTORY`, with one JSON request on stdin. A plain Vite browser tab requires the native shell for project data and scientific operations. The debug executable is a development build.
+
+## Current technical structure
+
+- `crates/ml-core`: data model, typed workflow validation, deterministic execution planning, provenance, Scientific Data Hub fixture ingestion, AI proposal boundary.
+- `apps/cli`: JSON CLI over the core.
+- `apps/desktop`: React/TypeScript, Tauri 2 Rust IPC commands; local explicit confirmation.
+- `fixtures`: synthetic offline known-case fixture, not external database retrieval evidence.
+- `docs/srd`: historical 128-requirement SRD and extended v1.1 addendum/trace register.
+- `docs/audit`: historical frozen-SHA evidence and hash comparison.
+- `docs/architecture`: updated architecture, intelligent compute/policy/performance, verification plan.
+- `docs/research`: candidate Rust libraries, subject to qualification.
+- `.github/workflows/foundation.yml`: proposed cross-platform core checks and Linux desktop compile check (not a passing CI claim).
+
+## Requirements and decision hierarchy
+
+1. [SRD v1.1 addendum: cross-platform, scientific AI, data hub, compute intelligence](docs/srd/MoleculeLab_SRD_v1.1_addendum.md)
+2. [Master SRD v1.0 (historical audit)](docs/srd/MoleculeLab_Master_SRD_v1.0.md)
+3. [Extended requirements trace](docs/srd/MoleculeLab_requirements_trace_v1.1.csv)
+4. [Foundation architecture and ADR](docs/architecture/FOUNDATION_ARCHITECTURE.md)
+5. [Intelligent compute and performance](docs/architecture/INTELLIGENT_COMPUTE.md)
+6. [Verification and integration gates](docs/architecture/VERIFICATION_PLAN.md)
+7. [Evidence ledger](docs/audit/MoleculeLab_evidence_ledger.csv) and [historical hash check](docs/audit/MoleculeLab_historical_hash_check.csv)
+
+Existing educational Alpha scope stays intact: build a real, reproducible Case 001 with 12–20 molecules before escalating to a full research IDE. No claim of 95% coverage.
+
+---
+
+## Original product baseline (preserved)
+
+### MoleculeLab
 
 **Local-first educational research environment for computational chemistry.**
 
@@ -52,3 +108,4 @@ GitHub repository/Releases can distribute source and desktop builds. GitHub Page
 ## Next move
 
 Implement Gate 0 and Gate 1 from the release plan, draft Stitch landing in parallel, recruit an instructor and establish a public beta waitlist. Record **observed** vs **assumed** evidence separately. No unverified scientific or product claims.
+

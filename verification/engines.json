@@ -1,0 +1,149 @@
+{
+  "schema": "moleculelab.reference-engines.v1",
+  "providers": [
+    {
+      "id": "rdkit",
+      "type": "engine",
+      "version": "2026.9.1",
+      "discovery": "Isolated requirements-reference.txt",
+      "methods": "Average molecular weight, legacy Lipinski NO and NH/OH counts, SMILES",
+      "license": "BSD-3-Clause",
+      "redistribution": "Preserve upstream notices for redistribution; wheels stay outside deliverables",
+      "platform": "Windows x64, Linux x64/arm64, macOS arm64 CPython wheels; qualified here on Windows x64",
+      "environment": "runtime manifest",
+      "qualification": "ACTIVE"
+    },
+    {
+      "id": "ciaaw",
+      "type": "analytical",
+      "version": "2024 abridged table",
+      "discovery": "Built-in element weights with source citation",
+      "methods": "Independent sum of constituent atomic weights",
+      "license": "Source attribution",
+      "redistribution": "Only four cited standard values and uncertainties used",
+      "platform": "Platform independent",
+      "environment": "atomic weight table in cases.json",
+      "qualification": "ACTIVE"
+    },
+    {
+      "id": "openbabel",
+      "type": "engine",
+      "version": null,
+      "discovery": "External executable",
+      "methods": "Molecular formats and structures",
+      "license": "GPL-2.0-only",
+      "redistribution": "Review executable and bundled data terms before delivery",
+      "platform": "Platform probes pending",
+      "environment": null,
+      "qualification": "CANDIDATE"
+    },
+    {
+      "id": "pyscf",
+      "type": "engine",
+      "version": "2.15.0",
+      "discovery": "Isolated requirements-pyscf.txt and quantum.py engines",
+      "methods": "Closed-shell RHF/STO-3G for the H2 and HeH+ fixtures",
+      "license": "Apache-2.0",
+      "redistribution": "Review distribution and dependency notices",
+      "platform": "Qualified here on Windows x64 with CPython 3.12",
+      "environment": "Pinned runtime and basis digests in RHF evidence",
+      "qualification": "ACTIVE"
+    },
+    {
+      "id": "psi4",
+      "type": "engine",
+      "version": null,
+      "discovery": "Isolated Python environment",
+      "methods": "Quantum chemistry",
+      "license": "LGPL-3.0-only",
+      "redistribution": "Review distribution and linked dependency terms",
+      "platform": "Platform probes pending",
+      "environment": null,
+      "qualification": "CANDIDATE"
+    },
+    {
+      "id": "xtb",
+      "type": "engine",
+      "version": null,
+      "discovery": "External executable",
+      "methods": "Semiempirical electronic structure",
+      "license": "LGPL-3.0-or-later",
+      "redistribution": "Review data and executable terms",
+      "platform": "Platform probes pending",
+      "environment": null,
+      "qualification": "CANDIDATE"
+    },
+    {
+      "id": "openmm",
+      "type": "engine",
+      "version": null,
+      "discovery": "Isolated Python environment",
+      "methods": "Molecular mechanics and dynamics",
+      "license": "MIT and LGPL components",
+      "redistribution": "Review component and platform terms",
+      "platform": "Platform probes pending",
+      "environment": null,
+      "qualification": "CANDIDATE"
+    },
+    {
+      "id": "gromacs",
+      "type": "engine",
+      "version": null,
+      "discovery": "External executable",
+      "methods": "Molecular dynamics",
+      "license": "LGPL-2.1-or-later",
+      "redistribution": "Review executable and bundled data terms",
+      "platform": "Platform probes pending",
+      "environment": null,
+      "qualification": "CANDIDATE"
+    },
+    {
+      "id": "vina",
+      "type": "engine",
+      "version": null,
+      "discovery": "External executable",
+      "methods": "Docking",
+      "license": "Apache-2.0",
+      "redistribution": "Review distribution and dependency notices",
+      "platform": "Platform probes pending",
+      "environment": null,
+      "qualification": "CANDIDATE"
+    },
+    {
+      "id": "cantera",
+      "type": "engine",
+      "version": null,
+      "discovery": "Isolated Python environment",
+      "methods": "Kinetics and equilibrium",
+      "license": "BSD-3-Clause",
+      "redistribution": "Review distribution and mechanism dataset notices",
+      "platform": "Platform probes pending",
+      "environment": null,
+      "qualification": "CANDIDATE"
+    },
+    {
+      "id": "nist",
+      "type": "dataset",
+      "version": null,
+      "discovery": "Versioned dataset citation",
+      "methods": "Reference properties",
+      "license": "Per dataset",
+      "redistribution": "Verify record specific reuse terms",
+      "platform": "Platform independent",
+      "environment": null,
+      "qualification": "CANDIDATE"
+    },
+    {
+      "id": "experimental",
+      "type": "dataset",
+      "version": null,
+      "discovery": "Versioned dataset citation",
+      "methods": "Experimental validation",
+      "license": "Per dataset",
+      "redistribution": "Verify record specific reuse terms",
+      "platform": "Platform independent",
+      "environment": null,
+      "qualification": "CANDIDATE"
+    }
+  ]
+}

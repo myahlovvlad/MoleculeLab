@@ -1,0 +1,9 @@
+# Resolved for PySCF 2.15.0 on CPython 3.12, Windows x86-64.
+# threadpoolctl verifies and limits the loaded numerical runtimes.
+h5py==3.16.0
+numpy==2.5.5
+psutil==7.2.2
+pyscf==2.15.0
+scipy==1.18.1
+setuptools==84.2.1
+threadpoolctl==3.6.0

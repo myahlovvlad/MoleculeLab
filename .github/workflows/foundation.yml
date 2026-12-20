@@ -1,0 +1,87 @@
+name: Foundation checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      reference_suite:
+        description: Optional live reference verification
+        type: choice
+        default: golden
+        options: [golden, rdkit, pyscf]
+permissions:
+  contents: read
+jobs:
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.100.0
+      - run: cargo test --locked -p ml-core -p ml-cli
+  desktop-ui:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.14.0"
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+  reference-harness:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@1.100.0
+      - run: python -m unittest discover -s verification -v
+      - run: cargo build --locked --manifest-path verification/native/Cargo.toml
+      - run: python -S verification/harness.py run --mode golden
+      - run: python -S verification/formats.py run --mode golden
+      - run: python -S verification/quantum.py run --mode golden
+      - name: Live RDKit qualification
+        if: inputs.reference_suite == 'rdkit'
+        run: |
+          $refEnv = Join-Path $env:RUNNER_TEMP 'moleculelab-rdkit'
+          python -m venv $refEnv
+          $refPython = Join-Path $refEnv 'Scripts/python.exe'
+          & $refPython -m pip install --only-binary=:all: -r verification/requirements-reference.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $phaseTwoCases = (8..19 | ForEach-Object { 'DESC-{0:000}' -f $_ }) -join ','
+          & $refPython verification/harness.py run --mode live --case $phaseTwoCases
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $refPython verification/formats.py run --mode live
+      - name: Live PySCF qualification
+        if: inputs.reference_suite == 'pyscf'
+        run: |
+          $refEnv = Join-Path $env:RUNNER_TEMP 'moleculelab-pyscf'
+          python -m venv $refEnv
+          $refPython = Join-Path $refEnv 'Scripts/python.exe'
+          & $refPython -m pip install --only-binary=:all: -r verification/requirements-pyscf.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $refPython verification/quantum.py run --mode live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-harness-evidence
+          path: verification/runs/**/*.json
+  desktop-native-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.14.0"
+      - uses: dtolnay/rust-toolchain@1.100.0
+      - run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev
+      - run: npm ci --ignore-scripts && npm run build
+        working-directory: apps/desktop
+      - run: cargo check --locked -p moleculelab-desktop
