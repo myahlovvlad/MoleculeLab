@@ -1,5 +1,11 @@
 import copy
+import argparse
+import contextlib
+import io
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 
 import harness
 from test_harness import ethanol
@@ -34,6 +40,7 @@ class ExtendedDescriptorTests(unittest.TestCase):
         changed = copy.deepcopy(result)
         changed["identity"]["tetrahedral"] = [[1, 1]]
         self.assertEqual(harness.compare(case, changed, changed)["status"], "FAIL")
+        self.assertIn("MOLECULAR_IDENTITY", harness.compare(case, result, changed)["failure_categories"])
         extreme = copy.deepcopy(result)
         extreme["values"]["CrippenLogP"] = 1e308
         changed = copy.deepcopy(extreme)
@@ -53,6 +60,19 @@ class ExtendedDescriptorTests(unittest.TestCase):
         right = cases["DESC-016"]["tetrahedral"]
         self.assertEqual(len(left), 1)
         self.assertEqual(right, [[left[0][0], -left[0][1]]])
+
+    def test_live_reference_runtime_error_has_failure_evidence(self):
+        with tempfile.TemporaryDirectory() as evidence:
+            args = argparse.Namespace(action="run", case="DESC-008", mode="live", affected=False,
+                                      native=harness.NATIVE, evidence_dir=Path(evidence))
+            with (patch.object(harness, "reference_identity", return_value={}),
+                  patch.object(harness, "native_identity", return_value={}),
+                  patch.object(harness.chemistry, "calculate", side_effect=RuntimeError("reference crashed")),
+                  contextlib.redirect_stdout(io.StringIO())):
+                self.assertEqual(harness.execute(args, harness.load_cases()), 1)
+            records = list(harness.evidence_records(Path(evidence)))
+            self.assertEqual(len(records), 1)
+            self.assertEqual(records[0][1]["failure_categories"], ["REFERENCE_EXECUTION_FAILURE"])
 
 
 if __name__ == "__main__":

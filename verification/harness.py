@@ -429,7 +429,7 @@ def execute(args, cases):
                 evidence.update(status="BLOCKED", diagnostic=str(exc), failure_categories=["REFERENCE_ARTIFACT_UNAVAILABLE"])
             else:
                 evidence.update(status="FAIL", diagnostic=str(exc), failure_categories=[failure_category])
-        except (KeyError, TypeError, ValueError, ArithmeticError, OSError, VerificationError,
+        except (KeyError, TypeError, ValueError, ArithmeticError, OSError, RuntimeError, VerificationError,
                 subprocess.SubprocessError) as exc:
             evidence.update(status="FAIL", diagnostic=str(exc), failure_categories=[failure_category])
         for field in ("expected", "actual"):
