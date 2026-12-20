@@ -7,3 +7,6 @@ publish = false
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
+core-chem = { git = "https://github.com/myahlovvlad/comp-chem.git", rev = "a3ce63b49751cb7c2d599dd9ff6f6370b83c1029" }
+chem-descriptors = { git = "https://github.com/myahlovvlad/comp-chem.git", rev = "a3ce63b49751cb7c2d599dd9ff6f6370b83c1029" }
+rusqlite = { version = "=0.44.0", features = ["bundled"] }

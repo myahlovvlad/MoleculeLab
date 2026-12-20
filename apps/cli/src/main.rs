@@ -1,4 +1,5 @@
 use ml_core::{compute, domain::TaskSpec, data, CoreError, ErrorCode, Result};
+use ml_core::workspace::{DesktopRequest, Workspace};
 use std::{env, io::{self, Read}};
 
 fn stdin_text() -> Result<String> {
@@ -26,7 +27,13 @@ fn run() -> Result<()> {
             let cid = args[1].parse().map_err(|_| CoreError::new(ErrorCode::InvalidInput, "Invalid CID"))?;
             render(&data::parse_pubchem_properties(cid, &args[2], stdin_text()?.as_bytes())?)
         }
-        _ => Err(CoreError::new(ErrorCode::InvalidInput, "Usage: ml-cli capabilities|example|plan < task.json|run PLAN_HASH < task.json|pubchem-parse CID RETRIEVED_AT < raw.json")),
+        Some("workspace") if args.len() == 2 => {
+            let request: DesktopRequest = serde_json::from_str(&stdin_text()?)
+                .map_err(|error| CoreError::new(ErrorCode::InvalidInput, error.to_string()))?;
+            let mut workspace = Workspace::open(std::path::Path::new(&args[1]))?;
+            render(&workspace.handle(request)?)
+        }
+        _ => Err(CoreError::new(ErrorCode::InvalidInput, "Usage: ml-cli capabilities|example|plan < task.json|run PLAN_HASH < task.json|pubchem-parse CID RETRIEVED_AT < raw.json|workspace DIRECTORY < request.json")),
     }
 }
 fn main() {

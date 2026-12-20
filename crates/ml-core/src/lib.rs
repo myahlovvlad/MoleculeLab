@@ -3,9 +3,11 @@ pub mod ai;
 pub mod compute;
 pub mod data;
 pub mod domain;
+pub mod molecule;
 pub mod provenance;
 pub mod scheduling;
 pub mod workflow;
+pub mod workspace;
 
 use serde::{Deserialize, Serialize};
 
@@ -18,6 +20,10 @@ pub enum ErrorCode {
     InvalidWorkflow,
     ApprovalRequired,
     ProviderError,
+    StaleRevision,
+    IntegrityError,
+    StorageError,
+    Busy,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

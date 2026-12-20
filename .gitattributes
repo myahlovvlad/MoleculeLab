@@ -1,1 +1,3 @@
 /verification/** text eol=lf
+/Cargo.lock text eol=lf
+/crates/ml-core/src/molecule.rs text eol=lf

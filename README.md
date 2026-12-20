@@ -2,14 +2,14 @@
 
 **Rust-first, local-first, cross-platform computational chemistry and scientific research environment. TypeScript/React GUI.**
 
-> **PRE-ALPHA / foundation.** This branch introduces source code, not a validated scientific IDE or a packaged release. The bounded native atom-inventory → Hill formula operation, typed plan review, DAG validation and offline PubChem fixture parser are implemented in source. External scientific engines, live database access, AI model calls, REST/MCP servers, persistent scheduler and remote workers are not yet integrated. Builds/tests must pass before claiming operation.
+> **Desktop 0.1 development.** The first local T01 workflow includes project creation, SMILES preview and import, molecular graph inspection, plan approval, native descriptor execution, SQLite history, reproduction, and CSV/JSON/HTML export. Calculations cover the curated Phase I and II inputs and their qualified methods. See the [verification checkpoint](docs/architecture/VERIFICATION_PLAN.md) for the evidence and remaining release gates.
 
 ## Start development
 
-Requires Rust stable, Node.js and Tauri 2 OS prerequisites: https://v2.tauri.app/start/prerequisites/
+Use Rust 1.100.0, Node.js 22.14.0 or the verified compatible Windows Node.js environment, and the [Tauri 2 platform prerequisites](https://v2.tauri.app/start/prerequisites/).
 
 ```bash
-cargo test -p ml-core -p ml-cli
+cargo test --locked -p ml-core -p ml-cli
 cargo run -p ml-cli -- capabilities
 cargo run -p ml-cli -- example > task.json
 cargo run -p ml-cli -- plan < task.json
@@ -19,12 +19,12 @@ cargo run -p ml-cli -- run PLAN_HASH < task.json
 
 ```bash
 cd apps/desktop
-npm install
+npm ci --ignore-scripts
 npm run typecheck
-npm run tauri dev
+npm run tauri -- build --debug --no-bundle --ci -- --locked
 ```
 
-Desktop shell connects to the same core as CLI. Plain browser Vite dev mode does not simulate the backend and will honestly report unavailable runtime. No network requests or LLM credentials required for the bounded fixture. Dependencies are not yet locked in this foundation; commit Cargo.lock and package-lock.json after successful resolution and verify supply chain before release.
+On Windows, launch `target/debug/moleculelab-desktop.exe` from the repository root. Create a project and import `CCO` for the Phase I descriptor methods or `CCCO` for the Phase II methods. The Windows application stores workspace data and exports under its app-local data directory. The CLI uses the same Rust service through `ml-cli workspace DIRECTORY`, with one JSON request on stdin. A plain Vite browser tab requires the native shell for project data and scientific operations. The debug executable is a development build.
 
 ## Current technical structure
 
