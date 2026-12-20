@@ -29,7 +29,7 @@ Source links and per-method tolerances are in [cases.json](cases.json). The engi
 
 ## Phase II descriptor coverage
 
-The Phase II fixtures in [cases-chemistry.json](cases-chemistry.json) are candidate Alpha screening inputs. The release dataset was specified in the scenario documentation and had no checked-in manifest when Phase II began. Ordinary molecular records cite the NIST structure. Acetate and zwitterionic glycine encode deliberate protonation states of the cited parents. The S and R lactate stereocenters are distinguished by tetrahedral parity in sorted graph-neighbor order, with graph-external H last.
+The Phase II fixtures in [cases-chemistry.json](cases-chemistry.json) are candidate Alpha screening inputs. The release dataset was specified in the scenario documentation and had no checked-in manifest when Phase II began. Ordinary molecular records cite the NIST structure. Acetate and zwitterionic glycine encode deliberate protonation states of the cited parents. The S and R lactic-acid stereocenters are distinguished by tetrahedral parity in sorted graph-neighbor order, with graph-external H last.
 
 | Observable | Native and reference algorithms | Comparison |
 | --- | --- | --- |
@@ -68,3 +68,22 @@ The suite checks within-engine repeatability, atom order and connectivity, finit
 Run `python verification/formats.py run --mode golden` for ordinary regressions. To qualify live, invoke the same script in the isolated RDKit environment with `run --mode live`. A deliberate update uses `golden update --case FMT-001 --reason "Documented requalification reason"`.
 
 The [format manifest](format-fixtures/cases.json) specifies the fields checked and their expected losses. SMILES uses a semantic round-trip. MOL, SDF, XYZ, MOL2 and PDB use native file reads. XYZ does not encode graph connectivity. Atom mapping and SDF tetrahedral preservation remain unsupported in the scoped native path.
+
+## Restricted Hartree–Fock
+
+[The RHF registry](cases-rhf.json) fixes H₂ and HeH⁺ geometries in bohr, total charge, multiplicity, electron count, electronic state, the spherical H/He STO-3G basis revision, float64 precision and numerical settings. PySCF receives `spin = multiplicity − 1 = 0`. The adapter verifies normalized GTOs and hashes the wheel's bundled table and parsed contractions. The native basis is pinned by the comp-chem source revision and the probe executable. AO ordering follows input nuclei with one normalized 1s contraction per atom. ERIs use chemist order `(ij|kl)` with `l` the fastest index. Coefficients use AO rows and MO columns. Density is spin-summed with closed-shell occupancy two.
+
+```powershell
+cargo build --locked --manifest-path verification/native/Cargo.toml --bin rhf-probe
+python -S verification/quantum.py run --mode golden
+$pyscfEnv = Join-Path ([IO.Path]::GetTempPath()) 'moleculelab-pyscf-2.15.0'
+uv venv --python 3.12 $pyscfEnv
+uv pip sync --only-binary :all: --python "$pyscfEnv/Scripts/python.exe" verification/requirements-pyscf.txt
+& "$pyscfEnv/Scripts/python.exe" verification/quantum.py engines
+& "$pyscfEnv/Scripts/python.exe" verification/quantum.py run --mode live
+& "$pyscfEnv/Scripts/python.exe" verification/quantum.py golden update --case RHF-001 --reason "Documented requalification reason"
+```
+
+The independent reference is PySCF 2.15.0 on one CPU thread. Both solvers use a 1e-10 Eh energy convergence threshold. The native solver also applies a density-change criterion. PySCF uses a 1e-10 Eh orbital-gradient threshold, a core-Hamiltonian guess and DIIS. Differences in iterative trajectories and orbital phase do not affect acceptance. The total and electronic energy limits are 1e-6 Eh. Analytical nuclear repulsion uses a 1e-12 Eh limit. Separate integral, density, Fock and eigenvalue tolerances in [quantum.py](quantum.py) account for independent integral evaluation, basis table precision and iterative stopping. Relative tolerance is an additional 1e-8 for the applicable matrix, tensor and orbital comparisons. The invariants check AO normalization, overlap positive definiteness, energy decomposition, electron count, the eigenpair residual and H₂ rigid-transform equivalence.
+
+The default CI job uses only Golden replay and unit tests. The same workflow defines explicit `rdkit` and `pyscf` manual live choices and uploads machine-readable evidence. H₂O, other shells, open-shell, geometry optimization and correlation methods are outside this qualification.

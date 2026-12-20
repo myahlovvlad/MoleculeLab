@@ -1,0 +1,35 @@
+{
+  "schema": "moleculelab.rhf-cases.v1",
+  "parameters": {
+    "coordinates_unit": "bohr",
+    "multiplicity": 1,
+    "electron_count": 2,
+    "electronic_state": "closed_shell_ground",
+    "method": "RHF",
+    "basis": "STO-3G",
+    "basis_revision": "sto-3g-h-he-1s.v1",
+    "basis_convention": "spherical",
+    "integral_convention": "chemist_ijkl",
+    "precision": "float64",
+    "scf": {"max_cycles": 100, "energy_tol_Eh": 1e-10}
+  },
+  "cases": [
+    {
+      "id": "RHF-001",
+      "name": "H2 at 1.4 bohr",
+      "requirement_ids": ["ARC-03", "QM-01", "NFR-01", "NFR-05"],
+      "geometry": [[1, [0.0, 0.0, 0.0]], [1, [0.0, 0.0, 1.4]]],
+      "transformed_geometry": [[1, [-0.3, 0.7, -0.2]], [1, [1.1, 0.7, -0.2]]],
+      "charge": 0,
+      "source": "https://www.basissetexchange.org/basis/sto-3g/format/json/?version=1"
+    },
+    {
+      "id": "RHF-002",
+      "name": "HeH+ at 1.4632 bohr",
+      "requirement_ids": ["ARC-03", "QM-01", "NFR-01", "NFR-05"],
+      "geometry": [[2, [0.0, 0.0, 0.0]], [1, [0.0, 0.0, 1.4632]]],
+      "charge": 1,
+      "source": "https://github.com/myahlovvlad/comp-chem/blob/a3ce63b49751cb7c2d599dd9ff6f6370b83c1029/crates/quantum-chem/src/scf.rs"
+    }
+  ]
+}

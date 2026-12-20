@@ -2,6 +2,13 @@ name: Foundation checks
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      reference_suite:
+        description: Optional live reference verification
+        type: choice
+        default: golden
+        options: [golden, rdkit, pyscf]
 permissions:
   contents: read
 jobs:
@@ -37,8 +44,30 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.100.0
       - run: python -m unittest discover -s verification -v
       - run: cargo build --locked --manifest-path verification/native/Cargo.toml
-      - run: python verification/harness.py run --mode golden
-      - run: python verification/formats.py run --mode golden
+      - run: python -S verification/harness.py run --mode golden
+      - run: python -S verification/formats.py run --mode golden
+      - run: python -S verification/quantum.py run --mode golden
+      - name: Live RDKit qualification
+        if: inputs.reference_suite == 'rdkit'
+        run: |
+          $refEnv = Join-Path $env:RUNNER_TEMP 'moleculelab-rdkit'
+          python -m venv $refEnv
+          $refPython = Join-Path $refEnv 'Scripts/python.exe'
+          & $refPython -m pip install --only-binary=:all: -r verification/requirements-reference.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $phaseTwoCases = (8..19 | ForEach-Object { 'DESC-{0:000}' -f $_ }) -join ','
+          & $refPython verification/harness.py run --mode live --case $phaseTwoCases
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $refPython verification/formats.py run --mode live
+      - name: Live PySCF qualification
+        if: inputs.reference_suite == 'pyscf'
+        run: |
+          $refEnv = Join-Path $env:RUNNER_TEMP 'moleculelab-pyscf'
+          python -m venv $refEnv
+          $refPython = Join-Path $refEnv 'Scripts/python.exe'
+          & $refPython -m pip install --only-binary=:all: -r verification/requirements-pyscf.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $refPython verification/quantum.py run --mode live
       - uses: actions/upload-artifact@v4
         if: always()
         with:

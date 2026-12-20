@@ -40,14 +40,14 @@
     {
       "id": "pyscf",
       "type": "engine",
-      "version": null,
-      "discovery": "Isolated Python environment",
-      "methods": "Quantum chemistry",
+      "version": "2.15.0",
+      "discovery": "Isolated requirements-pyscf.txt and quantum.py engines",
+      "methods": "Closed-shell RHF/STO-3G for the H2 and HeH+ fixtures",
       "license": "Apache-2.0",
       "redistribution": "Review distribution and dependency notices",
-      "platform": "Platform probes pending",
-      "environment": null,
-      "qualification": "CANDIDATE"
+      "platform": "Qualified here on Windows x64 with CPython 3.12",
+      "environment": "Pinned runtime and basis digests in RHF evidence",
+      "qualification": "ACTIVE"
     },
     {
       "id": "psi4",
