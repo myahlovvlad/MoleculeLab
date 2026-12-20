@@ -23,7 +23,7 @@ export function PlanDetails({ plan }: { plan: DescriptorPlan }) {
     <div><dt>Provider</dt><dd>{plan.provider}</dd></div>
     <div><dt>Provider revision</dt><dd><code>{plan.provider_revision}</code></dd></div>
     <div><dt>Provider build</dt><dd><code>{plan.provider_build}</code></dd></div>
-    <div><dt>Input revision</dt><dd><code>{plan.revision_id}</code></dd></div>
+    <div><dt>Исходная ревизия</dt><dd><code>{plan.revision_id}</code></dd></div>
     <div><dt>Input content SHA-256</dt><dd><code>{plan.content_sha256}</code></dd></div>
     <div><dt>Plan SHA-256</dt><dd><code>{plan.plan_hash}</code></dd></div>
   </dl>;
@@ -57,7 +57,7 @@ export function ResultView({ run, origin, historical, exported }: {
   const { plan, values } = run.result;
   return <>
     <header className="document-heading">
-      <div><div className="document-label">Calculation result</div><h1>Molecular properties</h1></div>
+      <div><div className="document-label">Calculation result</div><h1>Молекулярные свойства</h1></div>
       {historical && <span className="status-chip historical">Historical result</span>}
     </header>
     <div className="result-banner" role="status">

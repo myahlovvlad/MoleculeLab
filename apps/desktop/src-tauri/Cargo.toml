@@ -10,3 +10,7 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 tauri = { version = "2", features = [] }
 ml-core.workspace = true
+serde = { version = "1", features = ["derive"] }
+chematic = { version = "0.1.94", features = ["smiles", "perception", "chem", "threed", "fp"] }
+chematic-3d = "0.1.94"
+chematic-perception = "0.1.94"

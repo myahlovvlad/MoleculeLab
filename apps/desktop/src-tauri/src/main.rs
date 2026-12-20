@@ -6,6 +6,9 @@ use ml_core::{
 use std::sync::{Arc, Mutex};
 use tauri::Manager;
 
+mod chem_bridge;
+mod commands;
+
 type WorkspaceState = Arc<Mutex<Workspace>>;
 
 #[tauri::command]
@@ -44,7 +47,14 @@ fn main() {
             app.manage(Arc::new(Mutex::new(Workspace::open(&directory)?)));
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_capabilities, plan_task, execute_confirmed_task, workspace])
+        .invoke_handler(tauri::generate_handler![
+            get_capabilities,
+            plan_task,
+            execute_confirmed_task,
+            workspace,
+            commands::parse_editor_molecule,
+            commands::graph_to_smiles,
+        ])
         .run(tauri::generate_context!())
         .expect("MoleculeLab desktop runtime failed");
 }

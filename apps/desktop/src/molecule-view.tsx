@@ -70,7 +70,7 @@ function MolecularGraph({ molecule, selected, onSelect }: {
   onSelect: (selected: Selection) => void;
 }) {
   const layout = useMemo(() => molecule.atoms.length <= maxDiagramAtoms ? arrangeGraph(molecule) : null, [molecule]);
-  if (!layout) return <p className="diagram-limit">Use the atom and bond tables for structures with more than {maxDiagramAtoms} graph atoms.</p>;
+  if (!layout) return <p className="diagram-limit">Use the atom and bond tables for structures with more than {maxDiagramAtoms} атомов.</p>;
   return (
     <div className="graph-scroll" tabIndex={0} aria-label="Scrollable connectivity diagram">
       <div className="graph" style={{ width: layout.width, height: layout.height }}>
@@ -115,20 +115,20 @@ export function MoleculeView({ molecule, selected, onSelect, historical }: {
     <>
       <header className="document-heading">
         <div>
-          <div className="document-label">Molecule</div>
+          <div className="document-label">Молекула</div>
           <h1 className="source-title"><code>{molecule.source_smiles}</code></h1>
         </div>
         {historical && <span className="status-chip historical">Historical revision</span>}
       </header>
       <section className="molecule-canvas" aria-labelledby="connectivity-title">
         <header className="canvas-heading">
-          <h2 id="connectivity-title">Connectivity</h2>
-          {molecule.geometry ? <span className="quiet">Topology diagram</span> : <span className="status-chip">No spatial coordinates</span>}
+          <h2 id="connectivity-title">Связность</h2>
+          {molecule.geometry ? <span className="quiet">Topology diagram</span> : <span className="status-chip">Нет 3D-координат</span>}
         </header>
         <MolecularGraph molecule={molecule} selected={selected} onSelect={onSelect} />
         <footer className="canvas-footer">
           <span>{molecule.atoms.length} graph {molecule.atoms.length === 1 ? "atom" : "atoms"} <span className="divider-dot">·</span> {molecule.bonds.length} {molecule.bonds.length === 1 ? "bond" : "bonds"}</span>
-          <span>Schematic topology</span>
+          <span>Схематическая топология</span>
         </footer>
       </section>
       <section className="table-card" aria-label="Molecular graph tables">
@@ -139,20 +139,20 @@ export function MoleculeView({ molecule, selected, onSelect, historical }: {
           </div>
         </div>
         {atomTable ? (
-          <div className="table-scroll"><table aria-label="Atoms"><thead><tr><th scope="col">ID</th><th scope="col">Element</th><th scope="col">Charge</th><th scope="col">Attached H</th><th scope="col">Aromatic</th></tr></thead>
+          <div className="table-scroll"><table aria-label="Atoms"><thead><tr><th scope="col">ID</th><th scope="col">Элемент</th><th scope="col">Заряд</th><th scope="col">Присоединённые H</th><th scope="col">Ароматичность</th></tr></thead>
             <tbody>{molecule.atoms.slice(offset, offset + pageSize).map(atom => (
               <tr key={atom.id} className={choose(selected, "atom", atom.id) ? "selected-row" : undefined}>
                 <td><button className="text-button mono" aria-pressed={choose(selected, "atom", atom.id)} onClick={() => onSelect({ type: "atom", id: atom.id })}>{atom.id}</button></td>
-                <td>{atom.symbol}</td><td className="numeric">{atom.formal_charge}</td><td className="numeric">{atom.attached_hydrogens}</td><td>{atom.aromatic ? "Yes" : "No"}</td>
+                <td>{atom.symbol}</td><td className="numeric">{atom.formal_charge}</td><td className="numeric">{atom.attached_hydrogens}</td><td>{atom.aromatic ? "Да" : "No"}</td>
               </tr>
             ))}</tbody>
           </table></div>
         ) : count > 0 ? (
-          <div className="table-scroll"><table aria-label="Bonds"><thead><tr><th scope="col">ID</th><th scope="col">Atoms</th><th scope="col">Order</th><th scope="col">Double-bond stereo</th></tr></thead>
+          <div className="table-scroll"><table aria-label="Bonds"><thead><tr><th scope="col">ID</th><th scope="col">Атомы</th><th scope="col">Кратность</th><th scope="col">Double-bond stereo</th></tr></thead>
             <tbody>{molecule.bonds.slice(offset, offset + pageSize).map(bond => (
               <tr key={bond.id} className={choose(selected, "bond", bond.id) ? "selected-row" : undefined}>
                 <td><button className="text-button mono" aria-pressed={choose(selected, "bond", bond.id)} onClick={() => onSelect({ type: "bond", id: bond.id })}>{bond.id}</button></td>
-                <td className="mono">{bond.a} – {bond.b}</td><td className="capitalize">{bond.order}</td><td>{bond.double_bond ? (bond.double_bond.opposite ? "Opposite" : "Same side") : "Unspecified"}</td>
+                <td className="mono">{bond.a} – {bond.b}</td><td className="capitalize">{bond.order}</td><td>{bond.double_bond ? (bond.double_bond.opposite ? "Opposite" : "Same side") : "Не указано"}</td>
               </tr>
             ))}</tbody>
           </table></div>
@@ -169,26 +169,26 @@ export function MoleculeView({ molecule, selected, onSelect, historical }: {
 
 function AtomDetails({ atom }: { atom: Atom }) {
   return <dl className="metadata">
-    <div><dt>Element</dt><dd>{atom.symbol}</dd></div>
+    <div><dt>Элемент</dt><dd>{atom.symbol}</dd></div>
     <div><dt>Atomic number</dt><dd>{atom.atomic_number}</dd></div>
-    <div><dt>Isotope</dt><dd>{atom.isotope ?? "Unspecified"}</dd></div>
+    <div><dt>Isotope</dt><dd>{atom.isotope ?? "Не указано"}</dd></div>
     <div><dt>Formal charge</dt><dd>{atom.formal_charge} e</dd></div>
-    <div><dt>Attached H</dt><dd>{atom.attached_hydrogens}</dd></div>
-    <div><dt>Bracket H</dt><dd>{atom.bracket_hydrogens ?? "Unspecified"}</dd></div>
-    <div><dt>Aromatic</dt><dd>{atom.aromatic ? "Yes" : "No"}</dd></div>
+    <div><dt>Присоединённые H</dt><dd>{atom.attached_hydrogens}</dd></div>
+    <div><dt>Bracket H</dt><dd>{atom.bracket_hydrogens ?? "Не указано"}</dd></div>
+    <div><dt>Ароматичность</dt><dd>{atom.aromatic ? "Да" : "No"}</dd></div>
     <div><dt>Tetrahedral stereo</dt><dd>{atom.tetrahedral
       ? `${atom.tetrahedral.parity === 1 ? "Clockwise" : "Anticlockwise"} (${atom.tetrahedral.ligands.map(id => id ?? "attached H").join(", ")})`
-      : "Unspecified"}</dd></div>
+      : "Не указано"}</dd></div>
   </dl>;
 }
 
 function BondDetails({ bond }: { bond: Bond }) {
   return <dl className="metadata">
     <div><dt>Atom IDs</dt><dd className="mono">{bond.a} – {bond.b}</dd></div>
-    <div><dt>Order</dt><dd className="capitalize">{bond.order}</dd></div>
+    <div><dt>Кратность</dt><dd className="capitalize">{bond.order}</dd></div>
     <div><dt>Double-bond stereo</dt><dd>{bond.double_bond
       ? `${bond.double_bond.opposite ? "Opposite" : "Same side"} (${bond.double_bond.left}, ${bond.double_bond.right})`
-      : "Unspecified"}</dd></div>
+      : "Не указано"}</dd></div>
   </dl>;
 }
 
@@ -200,13 +200,13 @@ export function MoleculeInspector({ molecule, selected }: { molecule: MoleculeRe
       {atom && <section className="inspector-block"><h3>Atom <code>{atom.id}</code></h3><AtomDetails atom={atom} /></section>}
       {bond && <section className="inspector-block"><h3>Bond <code>{bond.id}</code></h3><BondDetails bond={bond} /></section>}
       {!atom && !bond && <p className="inspector-prompt">Select an atom or bond to inspect its properties.</p>}
-      <section className="inspector-block"><h3>Input revision</h3>
+      <section className="inspector-block"><h3>Исходная ревизия</h3>
         <dl className="metadata stacked">
-          <div><dt>Revision ID</dt><dd><code>{molecule.revision_id}</code></dd></div>
-          <div><dt>Content SHA-256</dt><dd><code>{molecule.content_sha256}</code></dd></div>
-          <div><dt>Source SHA-256</dt><dd><code>{molecule.source_sha256}</code></dd></div>
-          <div><dt>Parser revision</dt><dd><code>{molecule.parser_revision}</code></dd></div>
-          <div><dt>Coordinates</dt><dd>{molecule.geometry ? `${molecule.geometry.origin.replace("_", " ")} · ${molecule.geometry.units}` : "None stored"}</dd></div>
+          <div><dt>ID ревизии</dt><dd><code>{molecule.revision_id}</code></dd></div>
+          <div><dt>SHA-256 содержимого</dt><dd><code>{molecule.content_sha256}</code></dd></div>
+          <div><dt>SHA-256 источника</dt><dd><code>{molecule.source_sha256}</code></dd></div>
+          <div><dt>Версия парсера</dt><dd><code>{molecule.parser_revision}</code></dd></div>
+          <div><dt>Координаты</dt><dd>{molecule.geometry ? `${molecule.geometry.origin.replace("_", " ")} · ${molecule.geometry.units}` : "Не сохранены"}</dd></div>
         </dl>
       </section>
     </>

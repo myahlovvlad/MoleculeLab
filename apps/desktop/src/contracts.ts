@@ -120,3 +120,50 @@ export interface WorkspaceReplies {
   run: DescriptorRun;
   export: ExportReceipt;
 }
+
+export interface Atom3D {
+  index: number;
+  symbol: string;
+  x: number;
+  y: number;
+  z: number;
+  formal_charge: number;
+  x2d?: number;
+  y2d?: number;
+}
+
+export interface BondInfo {
+  begin: number;
+  end: number;
+  order: number;
+}
+
+export interface MolBuildResult {
+  ok: boolean;
+  error?: string;
+  smiles?: string;
+  formula?: string;
+  num_atoms?: number;
+  num_bonds?: number;
+  atoms?: Atom3D[];
+  bonds?: BondInfo[];
+  molecular_weight?: number;
+  tpsa?: number;
+  logp?: number;
+}
+
+export async function parseEditorMolecule(
+  smiles: string,
+  add3d: boolean
+): Promise<MolBuildResult> {
+  const { invoke } = await import("@tauri-apps/api/core");
+  return invoke<MolBuildResult>("parse_editor_molecule", { smiles, add3d });
+}
+
+export async function graphToSmiles(
+  atoms: Atom3D[],
+  bonds: BondInfo[]
+): Promise<MolBuildResult> {
+  const { invoke } = await import("@tauri-apps/api/core");
+  return invoke<MolBuildResult>("graph_to_smiles", { atoms, bonds });
+}

@@ -1,12 +1,13 @@
-import { StrictMode, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+﻿import { StrictMode, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import type { DescriptorPlan, DescriptorRun, ExportFormat, ExportReceipt, MoleculeRevision, ProjectSummary, ProjectView } from "./contracts";
 import { MoleculeInspector, MoleculeView, type Selection } from "./molecule-view";
+import { MolecularEditor } from "./components/MolecularEditor";
 import { PlanReview, ResultInspector, ResultView } from "./result-view";
 import { errorMessage, requiresReopen, workspace } from "./transport";
 import "./styles.css";
 
-type Document = "structure" | "properties" | "input";
+type Document = "structure" | "properties" | "input" | "editor";
 type Dialog = { kind: "project" } | { kind: "import" } | {
   kind: "plan"; plan: DescriptorPlan; smiles: string; reproduceId?: string;
 };
@@ -88,7 +89,7 @@ function App() {
   }
 
   function listProjects() {
-    return perform("Opening local workspace…", async () => setProjects(await workspace({ action: "list_projects" }, "projects")));
+    return perform("Opening local workspaceвЂ¦", async () => setProjects(await workspace({ action: "list_projects" }, "projects")));
   }
 
   useEffect(() => { void listProjects(); }, []);
@@ -134,12 +135,12 @@ function App() {
   }
 
   function openProject(id: number) {
-    void perform("Opening project…", async () => showProject(await workspace({ action: "open_project", project_id: id }, "project")));
+    void perform("Opening projectвЂ¦", async () => showProject(await workspace({ action: "open_project", project_id: id }, "project")));
   }
 
   function createProject(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    void perform("Creating project…", async () => {
+    void perform("Creating projectвЂ¦", async () => {
       const view = await workspace({ action: "create_project", title }, "project");
       setProjects(previous => [view.project, ...(previous ?? [])]);
       setDialog(null);
@@ -159,10 +160,10 @@ function App() {
     if (!project) return;
     const request = { project_id: project.project.id, expected_revision: activeRevision?.revision_id ?? null, smiles };
     if (!importPreview) {
-      void perform("Validating SMILES…", async () => setImportPreview(await workspace({ action: "preview_import", ...request }, "molecule")));
+      void perform("Validating SMILESвЂ¦", async () => setImportPreview(await workspace({ action: "preview_import", ...request }, "molecule")));
       return;
     }
-    void perform("Saving molecule revision…", async () => {
+    void perform("Saving molecule revisionвЂ¦", async () => {
       const view = await workspace({ action: "import_smiles", ...request }, "project");
       showProject(view);
       setDialog(null);
@@ -172,7 +173,7 @@ function App() {
 
   function reloadCurrentProject() {
     if (!project) return;
-    void perform("Reloading project…", async () => {
+    void perform("Reloading projectвЂ¦", async () => {
       showProject(await workspace({ action: "open_project", project_id: project.project.id }, "project"));
       setImportPreview(null);
       if (dialog?.kind !== "import") setDialog(null);
@@ -181,7 +182,7 @@ function App() {
 
   function previewCalculation() {
     if (!project || !activeRevision) return;
-    void perform("Preparing calculation plan…", async () => {
+    void perform("Preparing calculation planвЂ¦", async () => {
       const plan = await workspace({ action: "preview", project_id: project.project.id, revision_id: activeRevision.revision_id }, "plan");
       setDialog({ kind: "plan", plan, smiles: activeRevision.source_smiles });
     });
@@ -189,7 +190,7 @@ function App() {
 
   function reviewReproduction() {
     if (!project || !run) return;
-    void perform("Opening the exact input revision…", async () => {
+    void perform("Opening the exact input revisionвЂ¦", async () => {
       const plan = run.result.plan;
       const input = await workspace({ action: "read_revision", project_id: project.project.id, revision_id: plan.revision_id }, "molecule");
       setDialog({ kind: "plan", plan, smiles: input.source_smiles, reproduceId: run.result_id });
@@ -209,7 +210,7 @@ function App() {
     event.preventDefault();
     if (dialog?.kind !== "plan" || !dialog.plan.offers.some(offer => offer.available)) return;
     const { plan, reproduceId } = dialog;
-    void perform(reproduceId ? "Reproducing result locally…" : "Running molecular properties…", async () => {
+    void perform(reproduceId ? "Reproducing result locallyвЂ¦" : "Running molecular propertiesвЂ¦", async () => {
       const receipt = reproduceId
         ? await workspace({ action: "reproduce", project_id: plan.project_id, result_id: reproduceId }, "run")
         : await workspace({ action: "execute", project_id: plan.project_id, revision_id: plan.revision_id, plan_hash: plan.plan_hash }, "run");
@@ -224,12 +225,12 @@ function App() {
 
   function openResult(id: string) {
     if (!project) return;
-    void perform("Reading saved result…", async () => showResult(await workspace({ action: "read_result", project_id: project.project.id, result_id: id }, "run"), "loaded"));
+    void perform("Reading saved resultвЂ¦", async () => showResult(await workspace({ action: "read_result", project_id: project.project.id, result_id: id }, "run"), "loaded"));
   }
 
   function inspectInput() {
     if (!project || !run) return;
-    void perform("Reading saved input revision…", async () => {
+    void perform("Reading saved input revisionвЂ¦", async () => {
       const revision = await workspace({ action: "read_revision", project_id: project.project.id, revision_id: run.result.plan.revision_id }, "molecule");
       setInputRevision(revision);
       setDocumentView("input");
@@ -241,7 +242,7 @@ function App() {
   function exportResult(format: ExportFormat) {
     if (!project || !run) return;
     setExported(null);
-    void perform(`Exporting ${format.toUpperCase()}…`, async () => {
+    void perform(`Exporting ${format.toUpperCase()}вЂ¦`, async () => {
       setExported(await workspace({ action: "export", project_id: project.project.id, result_id: run.result_id, format }, "export"));
     });
   }
@@ -279,7 +280,7 @@ function App() {
 
     <div className={`workspace-grid${explorer ? " with-explorer" : ""}${showInspector ? " with-inspector" : ""}`}>
       {explorer && <aside id="project-explorer" className="explorer" aria-label="Project explorer">
-        <div className="sidebar-heading"><h2>Projects</h2></div>
+        <div className="sidebar-heading"><h2>Проекты</h2></div>
         <button className="button new-project" onClick={newProject} disabled={busy || projects === null} aria-keyshortcuts="Control+N Meta+N"><span aria-hidden="true">+</span> New project</button>
         {projects && projects.length > 0 ? <nav className="project-list" aria-label="Local projects">
           {projects.map(item => <button key={item.id} className="project-link" aria-current={project?.project.id === item.id ? "page" : undefined}
@@ -293,11 +294,11 @@ function App() {
             <div className="project-title" title={project.project.title}><span className="folder-icon" aria-hidden="true" /><span>{project.project.title}</span></div>
             <div className="command-group">
               {documentView === "structure" && activeRevision && <>
-                <button className="button" onClick={startImport} disabled={busy}>Replace SMILES</button>
-                <button className="button primary" onClick={previewCalculation} disabled={busy}>Calculate</button>
+                <button className="button" onClick={startImport} disabled={busy}>Заменить SMILES</button>
+                <button className="button primary" onClick={previewCalculation} disabled={busy}>Рассчитать</button>
               </>}
               {visibleRun && <details className="export-menu">
-                <summary className="button">Export</summary>
+                <summary className="button">Экспорт</summary>
                 <div className="export-options" aria-label="Export formats">
                   {(["csv", "json", "html"] as const).map(format => <button key={format} className="button utility" onClick={event => {
                     event.currentTarget.closest("details")?.removeAttribute("open");
@@ -308,67 +309,68 @@ function App() {
               {(visibleRun || molecule) && <button className="button utility inspector-toggle" aria-controls="workspace-inspector" aria-expanded={showInspector} onClick={() => setInspector(!inspector)}><span className="panel-icon right" aria-hidden="true" /> Inspector</button>}
             </div>
           </div>
-          <nav className="document-tabs" aria-label="Project documents">
-            <button aria-current={documentView === "structure" ? "page" : undefined} onClick={() => changeDocument("structure")} disabled={busy}>Structure</button>
-            {run && <button aria-current={documentView === "properties" ? "page" : undefined} onClick={() => changeDocument("properties")} disabled={busy}>Molecular properties</button>}
-            {inputRevision && <button aria-current={documentView === "input" ? "page" : undefined} onClick={() => changeDocument("input")} disabled={busy}>Result input</button>}
+          <nav className="document-tabs" aria-label="Документы проекта">
+            <button aria-current={documentView === "structure" ? "page" : undefined} onClick={() => changeDocument("structure")} disabled={busy}>Структура</button>
+            {run && <button aria-current={documentView === "properties" ? "page" : undefined} onClick={() => changeDocument("properties")} disabled={busy}>Молекулярные свойства</button>}
+            {inputRevision && <button aria-current={documentView === "input" ? "page" : undefined} onClick={() => changeDocument("input")} disabled={busy}>Исходные данные</button>}<button aria-current={documentView === "editor" ? "page" : undefined} onClick={() => changeDocument("editor")} disabled={busy}>{"\u041a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440"}</button>
           </nav>
         </>}
 
-        <main ref={main} tabIndex={-1} aria-label="Active document" className={(!project || (!molecule && !visibleRun)) ? "document-content welcome-content" : "document-content"}>
+        <main ref={main} tabIndex={-1} aria-label="Активный документ" className={(!project || (!molecule && !visibleRun)) ? "document-content welcome-content" : "document-content"}>
           {!dialog && alert}
+          {documentView === "editor" && <MolecularEditor />}
           {!project && <div className="welcome">
             <span className="welcome-symbol" aria-hidden="true"><span className="molecule-mark" /></span>
-            <h1>Your molecular workspace</h1>
-            <p>{projects?.length ? "Open a local project to inspect its molecule and saved results." : "Create a project to import a molecule and calculate its properties."}</p>
+            <h1>Ваше молекулярное рабочее пространство</h1>
+            <p>{projects?.length ? "Откройте проект, чтобы изучить молекулу и результаты." : "Создайте проект, чтобы импортировать молекулу и рассчитать свойства."}</p>
             {projects === null && problem
-              ? <button className="button primary" onClick={listProjects} disabled={busy}>Retry workspace</button>
-              : <button className="button primary" onClick={newProject} disabled={busy || projects === null}>New project</button>}
-            {projects && projects.length > 0 && !explorer && <button className="button" onClick={() => setExplorer(true)}>Show projects</button>}
+              ? <button className="button primary" onClick={listProjects} disabled={busy}>Повторить загрузку</button>
+              : <button className="button primary" onClick={newProject} disabled={busy || projects === null}>Новый проект</button>}
+            {projects && projects.length > 0 && !explorer && <button className="button" onClick={() => setExplorer(true)}>Показать проекты</button>}
           </div>}
           {project && !molecule && !visibleRun && <div className="welcome">
             <span className="welcome-symbol" aria-hidden="true"><span className="molecule-mark" /></span>
-            <h1>Import a molecule</h1>
-            <p>Paste a SMILES string to preview its connectivity and save an input revision.</p>
-            <button className="button primary" onClick={startImport} disabled={busy}>Import SMILES</button>
+            <h1>Импорт молекулы</h1>
+            <p>Вставьте SMILES, чтобы увидеть связи и сохранить ревизию.</p>
+            <button className="button primary" onClick={startImport} disabled={busy}>Импорт SMILES</button>
           </div>}
           {visibleRun && <>
             <ResultView run={visibleRun} origin={runOrigin} historical={historicRun} exported={exported} />
             <div className="result-actions">
-              <button className="button" disabled={busy} onClick={inspectInput}>Inspect input revision</button>
-              <button className="button" disabled={busy} onClick={reviewReproduction}>Review reproduction</button>
-              {!historicRun && <button className="button" disabled={busy} onClick={previewCalculation}>Review calculation</button>}
+              <button className="button" disabled={busy} onClick={inspectInput}>Исходная ревизия</button>
+              <button className="button" disabled={busy} onClick={reviewReproduction}>Просмотр воспроизведения</button>
+              {!historicRun && <button className="button" disabled={busy} onClick={previewCalculation}>Просмотр расчёта</button>}
             </div>
           </>}
-          {molecule && !visibleRun && <MoleculeView key={molecule.revision_id} molecule={molecule} selected={selection} onSelect={select} historical={historicRevision} />}
+          {molecule && !visibleRun && documentView !== "editor" && <MoleculeView key={molecule.revision_id} molecule={molecule} selected={selection} onSelect={select} historical={historicRevision} />}
         </main>
 
         {historyOpen && project && <section className="history-drawer" id="result-history" aria-labelledby="history-title">
           <div className="sidebar-heading"><h2 id="history-title">Result history</h2><button className="button utility small" onClick={() => setHistoryOpen(false)}>Close</button></div>
           {project.results.map(result => <button key={result.id} className="history-entry" onClick={() => openResult(result.id)} disabled={busy}>
-            <span>Molecular properties</span><code>{result.id.slice(0, 12)}</code><span className="status-chip">{result.revision_id === activeRevision?.revision_id ? "Current input" : "Historical"}</span>
+            <span>Молекулярные свойства</span><code>{result.id.slice(0, 12)}</code><span className="status-chip">{result.revision_id === activeRevision?.revision_id ? "Current input" : "Historical"}</span>
           </button>)}
         </section>}
       </div>
 
       {showInspector && <aside id="workspace-inspector" className="inspector" aria-label="Inspector">
-        <div className="sidebar-heading"><h2>{visibleRun ? "Provenance" : "Inspector"}</h2><button className="button utility small" onClick={() => setInspector(false)}>Hide</button></div>
+        <div className="sidebar-heading"><h2>{visibleRun ? "Provenance" : "Inspector"}</h2><button className="button utility small" onClick={() => setInspector(false)}>Скрыть</button></div>
         {visibleRun ? <ResultInspector run={visibleRun} /> : molecule && <MoleculeInspector molecule={molecule} selected={selection} />}
       </aside>}
     </div>
 
     <footer className="status-bar">
-      <span role="status">{pending || (project ? (activeRevision ? "Saved locally" : "Project saved") : projects ? "Ready" : "Local workspace")}</span>
+      <span role="status">{pending || (project ? (activeRevision ? "Сохранено локально" : "Project saved") : projects ? "Ready" : "Local workspace")}</span>
       {project && project.results.length > 0 && <button className="button utility small" aria-controls="result-history" aria-expanded={historyOpen} onClick={() => setHistoryOpen(!historyOpen)} disabled={busy}>Result history</button>}
     </footer>
 
     {dialog?.kind === "project" && <Modal title="New project" close={closeDialog} action={createProject} busy={busy}>
       <div className="modal-body">
-        <label htmlFor="project-title">Project title</label>
+        <label htmlFor="project-title">Название проекта</label>
         <input id="project-title" autoFocus autoComplete="off" required maxLength={120} value={title} disabled={busy} onChange={event => { setTitle(event.target.value); setProblem(null); }} />
-        <p className="field-hint">Projects are stored in the local MoleculeLab workspace.</p>{alert}
+        <p className="field-hint">Проекты хранятся в локальном хранилище MoleculeLab.</p>{alert}
       </div>
-      <div className="modal-footer"><button type="button" className="button" onClick={closeDialog} disabled={busy}>Cancel</button><button className="button primary" type="submit" disabled={busy || !title.trim()}>Create project</button></div>
+      <div className="modal-footer"><button type="button" className="button" onClick={closeDialog} disabled={busy}>Отмена</button><button className="button primary" type="submit" disabled={busy || !title.trim()}>Создать проект</button></div>
     </Modal>}
 
     {dialog?.kind === "import" && <Modal title={activeRevision ? "Replace SMILES" : "Import SMILES"} close={closeDialog} action={importSmiles} busy={busy}>
@@ -377,14 +379,14 @@ function App() {
         <textarea id="smiles" autoFocus autoComplete="off" spellCheck={false} placeholder="e.g. CCO" required rows={3} disabled={busy} value={smiles}
           onChange={event => { setSmiles(event.target.value); setImportPreview(null); setProblem(null); }} />
         {importPreview && <div className="import-review" aria-live="polite">
-          <h3>Parsed input</h3><div className="input-summary"><code>{importPreview.source_smiles}</code></div>
+          <h3>Разобранный ввод</h3><div className="input-summary"><code>{importPreview.source_smiles}</code></div>
           <p>{importPreview.atoms.length} graph {importPreview.atoms.length === 1 ? "atom" : "atoms"} and {importPreview.bonds.length} {importPreview.bonds.length === 1 ? "bond" : "bonds"}.</p>
           {!importPreview.geometry && <p>SMILES import stores connectivity without spatial coordinates.</p>}
           {activeRevision && activeRevision.revision_id !== importPreview.revision_id && <p>Saving this input makes results for the previous revision historical.</p>}
         </div>}
         {alert}
       </div>
-      <div className="modal-footer"><button type="button" className="button" onClick={closeDialog} disabled={busy}>Cancel</button><button className="button primary" type="submit" disabled={busy || !smiles.trim()}>{importPreview ? "Confirm import" : "Preview import"}</button></div>
+      <div className="modal-footer"><button type="button" className="button" onClick={closeDialog} disabled={busy}>Отмена</button><button className="button primary" type="submit" disabled={busy || !smiles.trim()}>{importPreview ? "Confirm import" : "Preview import"}</button></div>
     </Modal>}
 
     {dialog?.kind === "plan" && <Modal title={dialog.reproduceId ? "Review reproduction" : "Review molecular properties"} close={closeDialog} action={execute} busy={busy}>
@@ -395,7 +397,7 @@ function App() {
         {pending && <p role="status" className="review-note">{pending}</p>}
         {alert}
       </div>
-      <div className="modal-footer"><button type="button" className="button" onClick={closeDialog} disabled={busy}>Cancel</button><button className="button primary" type="submit" disabled={busy || !dialog.plan.offers.some(offer => offer.available)}>{dialog.reproduceId ? "Approve and reproduce" : "Approve and run"}</button></div>
+      <div className="modal-footer"><button type="button" className="button" onClick={closeDialog} disabled={busy}>Отмена</button><button className="button primary" type="submit" disabled={busy || !dialog.plan.offers.some(offer => offer.available)}>{dialog.reproduceId ? "Approve and reproduce" : "Approve and run"}</button></div>
     </Modal>}
   </div>;
 }

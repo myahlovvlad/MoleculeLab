@@ -327,6 +327,129 @@ dependencies = [
 ]
 
 [[package]]
+name = "chematic"
+version = "0.1.94"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cb4723da72a486d47e05447dcba521b209e826b8f8be9d81f50a8b0f24e54fc2"
+dependencies = [
+ "chematic-3d",
+ "chematic-chem",
+ "chematic-core",
+ "chematic-fp",
+ "chematic-perception",
+ "chematic-smarts",
+ "chematic-smiles",
+]
+
+[[package]]
+name = "chematic-3d"
+version = "0.1.94"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5a2f0a5b9d6f7530bbde21cbd252721db3f0d29fa26d2ed718bcdcfad0060f70"
+dependencies = [
+ "chematic-chem",
+ "chematic-core",
+ "chematic-ff",
+ "chematic-fp",
+ "chematic-perception",
+ "chematic-smarts",
+ "fastrand",
+]
+
+[[package]]
+name = "chematic-chem"
+version = "0.1.94"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0396190c2a4ab48649f8f242a3005b1f6fe04b9366df94660d6ec4ee4f7b0afd"
+dependencies = [
+ "chematic-core",
+ "chematic-fp",
+ "chematic-iupac",
+ "chematic-perception",
+ "chematic-smarts",
+ "chematic-smiles",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "chematic-core"
+version = "0.1.94"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fc61e8bd83e3524cd8360a66dccd2995ff9b04b24290bf89f7ab3c4aab583e88"
+
+[[package]]
+name = "chematic-ff"
+version = "0.1.94"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7740d2cb57e9b8b3f48cb99698f0a1a85f4ea64ff24d496dc6b2a67dbc409aed"
+dependencies = [
+ "chematic-core",
+ "chematic-perception",
+]
+
+[[package]]
+name = "chematic-fp"
+version = "0.1.94"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4837bbe702a5635bf894bd1d2773565c0226bfd5156ebf831991ce305d91bbb8"
+dependencies = [
+ "chematic-core",
+ "chematic-perception",
+ "chematic-rxn",
+ "chematic-smarts",
+]
+
+[[package]]
+name = "chematic-iupac"
+version = "0.1.94"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b11028f385ad0d7c9d15dede736a8687085fcdd1caa5bc5949edba5bd6a128aa"
+dependencies = [
+ "chematic-core",
+ "chematic-perception",
+]
+
+[[package]]
+name = "chematic-perception"
+version = "0.1.94"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a4d0cb00abf947804116bb22bc83c251a9fd5a2fbccb6f3b1ceeb639941cc2e2"
+dependencies = [
+ "chematic-core",
+]
+
+[[package]]
+name = "chematic-rxn"
+version = "0.1.94"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e124f34d9afc8fd0506975f0c797c2409ead44ff5c08f57a1df1150bc11b6eb3"
+dependencies = [
+ "chematic-core",
+ "chematic-smarts",
+ "chematic-smiles",
+]
+
+[[package]]
+name = "chematic-smarts"
+version = "0.1.94"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f03038a7d1e1990288df84927d0850829b393e0342821c2f05cdd5dc0eb585fc"
+dependencies = [
+ "chematic-core",
+ "chematic-perception",
+]
+
+[[package]]
+name = "chematic-smiles"
+version = "0.1.94"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "27d994daac2792a62a8677b0de1861e89e77e7ff4fb6db60a3905e8f49c413a3"
+dependencies = [
+ "chematic-core",
+]
+
+[[package]]
 name = "combine"
 version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -812,6 +935,9 @@ name = "fastrand"
 version = "2.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
+dependencies = [
+ "getrandom 0.4.4",
+]
 
 [[package]]
 name = "fdeflate"
@@ -1095,8 +1221,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5f75376cdd048a779756122d303fbc591883b726d51683b0d6f681990d188f3f"
 dependencies = [
  "cfg-if",
+ "js-sys",
  "libc",
  "r-efi 7.2.0",
+ "wasm-bindgen",
 ]
 
 [[package]]
@@ -1843,7 +1971,11 @@ dependencies = [
 name = "moleculelab-desktop"
 version = "0.1.0"
 dependencies = [
+ "chematic",
+ "chematic-3d",
+ "chematic-perception",
  "ml-core",
+ "serde",
  "tauri",
  "tauri-build",
 ]
