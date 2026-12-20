@@ -83,6 +83,9 @@ class HarnessTests(unittest.TestCase):
             (root / "objects" / f"{new_sha}.json").write_bytes(b"{}")
             with self.assertRaisesRegex(harness.VerificationError, "checksum"):
                 harness.load_golden(root, self.case)
+            (root / "objects" / f"{new_sha}.json").unlink()
+            with self.assertRaisesRegex(harness.ArtifactCorrupt, "missing or malformed"):
+                harness.load_golden(root, self.case)
 
     def test_missing_reference_is_blocked(self):
         with patch.dict("sys.modules", {"rdkit": None}):

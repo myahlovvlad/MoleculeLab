@@ -1,0 +1,372 @@
+{
+  "schema": "moleculelab.descriptor-cases.v1",
+  "domain": "small-molecule cheminformatics",
+  "method": "CHNO average MW, classic Lipinski counts, graph observables, Ertl TPSA and Wildman-Crippen logP v2",
+  "reference": "rdkit",
+  "sut": "comp-chem",
+  "output_schema": "moleculelab.descriptors.v2",
+  "parameters": {
+    "remove_hs": false,
+    "sanitize": true,
+    "coordinates": null,
+    "atom_order": "input SMILES parse order",
+    "cxsmiles": false,
+    "parse_name": false
+  },
+  "units": {
+    "MW": "Da",
+    "HBD": "count",
+    "HBA": "count",
+    "FormalCharge": "e",
+    "HeavyAtoms": "count",
+    "TPSA": "angstrom^2",
+    "CrippenLogP": "dimensionless",
+    "CycleRank": "count"
+  },
+  "tolerances": {
+    "MW": {
+      "absolute": 0.01,
+      "relative": 0
+    },
+    "HBD": {
+      "exact": true
+    },
+    "HBA": {
+      "exact": true
+    },
+    "FormalCharge": {
+      "exact": true
+    },
+    "HeavyAtoms": {
+      "exact": true
+    },
+    "CycleRank": {
+      "exact": true
+    },
+    "TPSA": {
+      "absolute": 1e-08,
+      "relative": 0
+    },
+    "CrippenLogP": {
+      "absolute": 1e-09,
+      "relative": 0
+    }
+  },
+  "tolerance_basis": "For MW retain 0.01 Da and independent CIAAW elemental bounds. TPSA and Crippen tolerances cover only floating-point accumulation of the same tabulated fragment values, not differing fragment assignments. Counts, identity and parity are exact.",
+  "limitations": "Curated single-component CHNO cases. Tetrahedral parity uses ascending graph-neighbor indices, graph-external H last. Isotope mass, radicals, E/Z and aromaticity portability outside these inputs are unqualified. Crippen is a fragment-model value for the as-written molecule; it does not estimate pH-dependent logD. Cycle rank is the graph dimension, independent of ring-set selection.",
+  "analytical": {
+    "source": "https://ciaaw.org/abridged-atomic-weights.htm",
+    "weights": {
+      "1": [
+        1.008,
+        0.0002
+      ],
+      "6": [
+        12.011,
+        0.002
+      ],
+      "7": [
+        14.007,
+        0.001
+      ],
+      "8": [
+        15.999,
+        0.001
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "DESC-008",
+      "name": "n-Butane",
+      "purpose": "linear aliphatic reference",
+      "requirement_ids": [
+        "DES-01",
+        "EDT-03",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "CCCC"
+      },
+      "input_sha256": "247d95c026a3e7385028c7f2cbe48d492d10b6f272d548307df88db910ed14ae",
+      "outcome": "OK",
+      "composition": {
+        "6": 4,
+        "1": 10
+      },
+      "charge": 0,
+      "tetrahedral": [],
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C106978"
+    },
+    {
+      "id": "DESC-009",
+      "name": "Benzene",
+      "purpose": "aromatic ring with no heteroatom",
+      "requirement_ids": [
+        "DES-01",
+        "EDT-03",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "c1ccccc1"
+      },
+      "input_sha256": "07010a68dabf68584737e79bdfadc7e1d9d35b66e40604ac8ea07683b0705862",
+      "outcome": "OK",
+      "composition": {
+        "6": 6,
+        "1": 6
+      },
+      "charge": 0,
+      "tetrahedral": [],
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C71432"
+    },
+    {
+      "id": "DESC-010",
+      "name": "Cyclohexane",
+      "purpose": "nonaromatic ring and graph cycle rank",
+      "requirement_ids": [
+        "DES-01",
+        "EDT-03",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "C1CCCCC1"
+      },
+      "input_sha256": "6eab9dea019cb29e84cb16b9653a29808610b16cc250f628790bde57ca10f7ac",
+      "outcome": "OK",
+      "composition": {
+        "6": 6,
+        "1": 12
+      },
+      "charge": 0,
+      "tetrahedral": [],
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C110827"
+    },
+    {
+      "id": "DESC-011",
+      "name": "Ethylamine",
+      "purpose": "primary amine with two N-bound hydrogens",
+      "requirement_ids": [
+        "DES-01",
+        "EDT-03",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "CCN"
+      },
+      "input_sha256": "5f240591eb40d0d4f7f604fc6fcc67c8e741e6a61947f5e7fcaad83fe527e09f",
+      "outcome": "OK",
+      "composition": {
+        "6": 2,
+        "1": 7,
+        "7": 1
+      },
+      "charge": 0,
+      "tetrahedral": [],
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75047"
+    },
+    {
+      "id": "DESC-012",
+      "name": "Acetic acid",
+      "purpose": "neutral carboxylic acid and two distinct O environments",
+      "requirement_ids": [
+        "DES-01",
+        "EDT-03",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "CC(=O)O"
+      },
+      "input_sha256": "3be11fa8bd0088322aa9da78cc05cb987d6b7dcec52b01bb58fc4556570c617a",
+      "outcome": "OK",
+      "composition": {
+        "6": 2,
+        "1": 4,
+        "8": 2
+      },
+      "charge": 0,
+      "tetrahedral": [],
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C64197"
+    },
+    {
+      "id": "DESC-013",
+      "name": "Acetate",
+      "purpose": "charged counterpart of acetic acid; explicit deprotonation",
+      "requirement_ids": [
+        "DES-01",
+        "EDT-03",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "CC(=O)[O-]"
+      },
+      "input_sha256": "f32fa60ee5fc6bf0fb8c1f0adf0d015fcb1101d689239f6b36ff35e6f97f352e",
+      "outcome": "OK",
+      "composition": {
+        "6": 2,
+        "1": 3,
+        "8": 2
+      },
+      "charge": -1,
+      "tetrahedral": [],
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C64197"
+    },
+    {
+      "id": "DESC-014",
+      "name": "Glycine zwitterion",
+      "purpose": "opposing charges at distinct atoms; intentionally constructed zwitterionic form",
+      "requirement_ids": [
+        "DES-01",
+        "EDT-03",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "[NH3+]CC(=O)[O-]"
+      },
+      "input_sha256": "4f8e1686a595abf7fa44fd8fbb31fa5c448e98c28a54388605323800b93a07a0",
+      "outcome": "OK",
+      "composition": {
+        "6": 2,
+        "1": 5,
+        "7": 1,
+        "8": 2
+      },
+      "charge": 0,
+      "tetrahedral": [],
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C56406"
+    },
+    {
+      "id": "DESC-015",
+      "name": "L-lactic acid",
+      "purpose": "first tetrahedral parity in input atom order",
+      "requirement_ids": [
+        "DES-01",
+        "EDT-03",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "C[C@H](O)C(=O)O"
+      },
+      "input_sha256": "5096661e6081d0bcc3d7010c42d270896357385eed26c252e6e7990525d31a74",
+      "outcome": "OK",
+      "composition": {
+        "6": 3,
+        "1": 6,
+        "8": 3
+      },
+      "charge": 0,
+      "tetrahedral": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C79334"
+    },
+    {
+      "id": "DESC-016",
+      "name": "D-lactic acid",
+      "purpose": "opposite tetrahedral parity with the same nonstereo graph",
+      "requirement_ids": [
+        "DES-01",
+        "EDT-03",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "C[C@@H](O)C(=O)O"
+      },
+      "input_sha256": "0926a2394be2961e7020f166eb65014f5218e5b8705fafda97663ec7cf1fc362",
+      "outcome": "OK",
+      "composition": {
+        "6": 3,
+        "1": 6,
+        "8": 3
+      },
+      "charge": 0,
+      "tetrahedral": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C10326417"
+    },
+    {
+      "id": "DESC-017",
+      "name": "Pyrrole",
+      "purpose": "heterocyclic bracket H and classic Lipinski N/O rule",
+      "requirement_ids": [
+        "DES-01",
+        "EDT-03",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "c1cc[nH]c1"
+      },
+      "input_sha256": "54574431676f1c1efa96107a95c1f7c9980072e9e137a8bce1116bbbf221261d",
+      "outcome": "OK",
+      "composition": {
+        "6": 4,
+        "1": 5,
+        "7": 1
+      },
+      "charge": 0,
+      "tetrahedral": [],
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C109977"
+    },
+    {
+      "id": "DESC-018",
+      "name": "1-Propanol",
+      "purpose": "aliphatic alcohol beyond the Phase I ethanol pair",
+      "requirement_ids": [
+        "DES-01",
+        "EDT-03",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "CCCO"
+      },
+      "input_sha256": "fff4f219317bba288886b6cade0ee11c744bc64755ea56a986ecaa5e863f73bd",
+      "outcome": "OK",
+      "composition": {
+        "6": 3,
+        "1": 8,
+        "8": 1
+      },
+      "charge": 0,
+      "tetrahedral": [],
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C71238"
+    },
+    {
+      "id": "DESC-019",
+      "name": "Pentavalent carbon",
+      "purpose": "syntactically recognizable atom with invalid carbon valence",
+      "requirement_ids": [
+        "DES-01",
+        "EDT-03",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "input": {
+        "smiles": "[CH5]"
+      },
+      "input_sha256": "85301c4f347037530dbafc8f1629777e3c96742240c9475fc33788fe54b6ec4f",
+      "outcome": "INVALID_INPUT",
+      "composition": null,
+      "charge": null,
+      "tetrahedral": [],
+      "source": "https://opensmiles.org/opensmiles.html"
+    }
+  ]
+}

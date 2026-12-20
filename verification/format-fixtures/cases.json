@@ -1,0 +1,77 @@
+{
+  "schema": "moleculelab.format-cases.v1",
+  "reference": "rdkit",
+  "requirement_ids": ["EDT-03"],
+  "reference_source": "https://rdkit.org/docs/source/rdkit.Chem.rdmolfiles.html",
+  "cases": [
+    {
+      "id": "FMT-001",
+      "format": "smiles",
+      "fixture": "chiral-isotope.smi",
+      "scope": "SMILES parse/write/parse and RDKit read of the native output",
+      "fields": ["formal_charge", "isotope", "hydrogens", "bonds", "tetrahedral"],
+      "limitations": "One tetrahedral center with graph-explicit ligands, one carbon isotope, and one charged atom. E/Z, rings, aromatics, CXSMILES and atom-map support remain outside this case.",
+      "source": "https://www.daylight.com/dayhtml/doc/theory/theory.smiles.html"
+    },
+    {
+      "id": "FMT-002",
+      "format": "smiles",
+      "fixture": "atom-map.smi",
+      "scope": "Mapped SMILES graph round-trip with observed label loss",
+      "fields": ["formal_charge", "isotope", "hydrogens", "bonds"],
+      "expected_losses": ["atom_maps"],
+      "expected_reference_maps": [7, 11],
+      "limitations": "The native parser accepts both mapped labels and drops them from the graph and serialized SMILES. Atom-map preservation is unqualified.",
+      "source": "https://daylight.com/dayhtml_tutorials/languages/smiles/index.html"
+    },
+    {
+      "id": "FMT-003",
+      "format": "mol",
+      "fixture": "formaldehyde.mol",
+      "scope": "V2000 MOL standalone import",
+      "fields": ["formal_charge", "isotope", "bonds"],
+      "coordinate_decimals": 4,
+      "limitations": "One neutral, achiral record with a double bond. Atom order is tied to coordinates. V3000 and native export remain unqualified."
+    },
+    {
+      "id": "FMT-004",
+      "format": "sdf",
+      "fixture": "chiral-isotope.sdf",
+      "scope": "V2000 SDF import with observed information loss",
+      "fields": ["formal_charge", "isotope", "bonds"],
+      "coordinate_decimals": 4,
+      "expected_losses": ["tetrahedral", "atom_maps"],
+      "expected_reference_maps": [7, 0, 0, 0, 0, 0, 0],
+      "fixture_provenance": "RDKit 2026.9.1 MolFromSmiles('[13CH3:7][C@](F)(Cl)C(=O)[O-]'), rdDepictor.Compute2DCoords, then SDWriter V2000.",
+      "limitations": "The pinned MolGraph conversion retains isotope, charge, bonds and coordinates and drops the atom map and tetrahedral identity from the RDKit-generated V2000 record. V3000, record properties, multiple records and native export remain unqualified."
+    },
+    {
+      "id": "FMT-005",
+      "format": "xyz",
+      "fixture": "water.xyz",
+      "scope": "Single-frame XYZ import",
+      "fields": [],
+      "coordinate_decimals": 6,
+      "limitations": "Ordinary XYZ provides element order and coordinates. The native reader infers bonds, which are outside the comparison. Formal charge, isotope encodings, stereo, multiple frames and native export remain unqualified."
+    },
+    {
+      "id": "FMT-006",
+      "format": "mol2",
+      "fixture": "water.mol2",
+      "scope": "Single-record Tripos MOL2 import",
+      "fields": ["bonds"],
+      "coordinate_decimals": 4,
+      "limitations": "Only explicit single bonds and O.3/H types are exercised. Partial/formal charge handling, stereochemistry, isotope, map labels and native export remain unqualified."
+    },
+    {
+      "id": "FMT-007",
+      "format": "pdb",
+      "fixture": "water.pdb",
+      "scope": "PDB HETATM and explicit CONECT import",
+      "fields": ["connectivity"],
+      "coordinate_decimals": 3,
+      "limitations": "One model with explicit element fields and gapped serials. The native reader flattens CONECT to single bonds and drops serial labels after resolving endpoints. Charge, isotope, stereochemistry, residue metadata, inferred bonds, model ensembles and native export remain unqualified.",
+      "source": "https://www.wwpdb.org/documentation/file-format-content/format33/sect9.html"
+    }
+  ]
+}

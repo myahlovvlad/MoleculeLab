@@ -27,6 +27,21 @@ On Linux or macOS use the virtual environment's `bin/python`. A missing runtime 
 
 Source links and per-method tolerances are in [cases.json](cases.json). The engine registry records candidates and their qualification status in [engines.json](engines.json).
 
+## Phase II descriptor coverage
+
+The Phase II fixtures in [cases-chemistry.json](cases-chemistry.json) are candidate Alpha screening inputs. The release dataset was specified in the scenario documentation and had no checked-in manifest when Phase II began. Ordinary molecular records cite the NIST structure. Acetate and zwitterionic glycine encode deliberate protonation states of the cited parents. The S and R lactate stereocenters are distinguished by tetrahedral parity in sorted graph-neighbor order, with graph-external H last.
+
+| Observable | Native and reference algorithms | Comparison |
+| --- | --- | --- |
+| Average MW | comp-chem `MolWt`, RDKit `Descriptors.MolWt`, CIAAW elemental sums | 0.01 Da absolute for table rounding, plus separate composition-derived CIAAW bounds |
+| Classic Lipinski HBD and HBA | H on N/O and N/O count, RDKit `CalcNumLipinskiHBD` and `CalcNumLipinskiHBA` | Exact counts for the as-written species |
+| Formal charge and heavy atoms | Sum graph formal charges and count non-H nodes, RDKit `GetFormalCharge` and `GetNumHeavyAtoms` | Exact, with independent case charge and composition |
+| TPSA | Ertl N/O fragments, RDKit `CalcTPSA(includeSandP=False)` | 1e-8 Å² absolute for accumulation of tabulated contributions |
+| Crippen logP | Wildman–Crippen fragment table, RDKit `MolLogP` | 1e-9 dimensionless absolute for accumulation of tabulated contributions |
+| Graph cycle rank | comp-chem `NumRings`, RDKit graph edges minus vertices plus one for connected cases | Exact, independent of ring basis or symmetry |
+
+RDKit 2026.9.1 was used for each numerical comparison. Stereochemistry coverage is limited to the supplied tetrahedral SMILES pair. Exact isotope masses remain outside the probe contract. Native rotatable bonds use a distinct terminal, ring and amide exclusion predicate, so the milestone does not claim equivalence to an RDKit strictness mode. For charged forms the fragment logP is a calculated value of the specified graph and cannot establish pH-dependent distribution or solubility.
+
 ## Golden Master updates
 
 ```powershell
@@ -34,3 +49,22 @@ Source links and per-method tolerances are in [cases.json](cases.json). The engi
 ```
 
 An update requires passing live comparison, invariant checks and a reason. It writes the reference object by digest before atomically switching the case pointer. Prior objects remain available. Golden mode validates the object digest, fixture, method parameters, reference adapter, package lock and recorded environment. `--affected` reuses passing evidence if the case, Golden Master, native executable and environment, and harness match. Reused cases are shown as `NOT_RUN` with the evidence digest. Preserve evidence in `verification/runs/` or use the global `--evidence-dir` option. A failed case leaves its Golden Master pointer intact.
+
+`--case` also accepts a comma-separated list such as `DESC-008,DESC-009` to qualify new inputs without executing Phase I RDKit references.
+
+## Conformer verification
+
+Build the pinned `conformer-probe` binary and explicitly run the small CPU suite in the same isolated RDKit environment.
+
+```powershell
+cargo build --locked --manifest-path verification/native/Cargo.toml --bin conformer-probe
+& "$rdkitEnv/Scripts/python.exe" verification/conformers.py --evidence verification/runs/conformers.json
+```
+
+The suite checks within-engine repeatability, atom order and connectivity, finite coordinates, gross bonded and nonbonded distance bounds, tetrahedral and double-bond geometry and a flexible torsion diversity floor. Engines use different generation methods and are evaluated through those invariants.
+
+## Molecular formats
+
+Run `python verification/formats.py run --mode golden` for ordinary regressions. To qualify live, invoke the same script in the isolated RDKit environment with `run --mode live`. A deliberate update uses `golden update --case FMT-001 --reason "Documented requalification reason"`.
+
+The [format manifest](format-fixtures/cases.json) specifies the fields checked and their expected losses. SMILES uses a semantic round-trip. MOL, SDF, XYZ, MOL2 and PDB use native file reads. XYZ does not encode graph connectivity. Atom mapping and SDF tetrahedral preservation remain unsupported in the scoped native path.

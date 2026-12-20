@@ -1,0 +1,7 @@
+HETATM    4  O   HOH A   1       0.012  -0.001   0.100  1.00  0.00           O
+HETATM   17  H1  HOH A   1       0.969  -0.001   0.100  1.00  0.00           H
+HETATM   41  H2  HOH A   1      -0.228   0.925   0.100  1.00  0.00           H
+CONECT    4   17   41
+CONECT   17    4
+CONECT   41    4
+END
